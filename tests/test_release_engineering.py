@@ -120,6 +120,7 @@ def test_verification_and_launch_scripts_present_and_local_only():
     for rel in ("run_app.ps1", "run_app.sh"):
         text = (REPO_ROOT / rel).read_text(encoding="utf-8")
         assert "--server.address 127.0.0.1" in text and "--browser.gatherUsageStats false" in text
+        assert "ZEROAPI_AUTOEDA_RUNTIME_MODE" in text and "local" in text
         assert "Missing dependencies" in text and "runtime.lock.txt" in text
         assert "0.0.0.0" not in text
     for rel in ("tools/verify.py", "tools/content_tree.py"):
@@ -146,6 +147,12 @@ def test_line_ending_policy_and_ignores():
 def test_no_release_handover_or_private_artefacts_in_tree():
     for rel in ("credentials.json", ".env", "secrets.toml", ".streamlit/secrets.toml"):
         assert not (REPO_ROOT / rel).exists(), rel
-    cfg = tomllib.loads((REPO_ROOT / ".streamlit" / "config.toml").read_text(encoding="utf-8"))
-    assert cfg["server"]["address"] == "127.0.0.1"
-    assert cfg["browser"]["gatherUsageStats"] is False
+    local_cfg = tomllib.loads((REPO_ROOT / ".streamlit" / "config.local.toml").read_text(encoding="utf-8"))
+    assert local_cfg["server"]["address"] == "127.0.0.1"
+    assert local_cfg["browser"]["gatherUsageStats"] is False
+    hosted_cfg = tomllib.loads((REPO_ROOT / ".streamlit" / "config.toml").read_text(encoding="utf-8"))
+    assert hosted_cfg["browser"]["gatherUsageStats"] is False
+    assert hosted_cfg["server"]["headless"] is True
+    assert "address" not in hosted_cfg["server"]
+    assert hosted_cfg["theme"]["base"] == "dark"
+    assert hosted_cfg["theme"]["primaryColor"] == "#B794F6"

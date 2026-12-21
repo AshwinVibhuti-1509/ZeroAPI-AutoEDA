@@ -12,4 +12,5 @@ if [ ! -x "$PY" ]; then
 fi
 "$PY" -c "import importlib.util as u, sys; m=[n for n in ('streamlit','pandas','numpy','scipy','plotly','sklearn','openpyxl') if u.find_spec(n) is None]; sys.exit('Missing dependencies: ' + ', '.join(m) + '. Install with: python -m pip install --require-hashes -r requirements/runtime.lock.txt') if m else None" || exit 3
 cd "$ROOT"
+export ZEROAPI_AUTOEDA_RUNTIME_MODE=local
 exec "$PY" -m streamlit run app.py --server.address 127.0.0.1 --browser.gatherUsageStats false "$@"
