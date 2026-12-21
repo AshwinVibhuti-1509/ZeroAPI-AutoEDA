@@ -73,6 +73,7 @@ BANNED_DEPENDENCY_TOKENS = (
 def _iter_source_python_files() -> list[Path]:
     files = [REPO_ROOT / "app.py"]
     files.extend(sorted((REPO_ROOT / "src").glob("*.py")))
+    files.extend(sorted((REPO_ROOT / "studio").glob("*.py")))
     return [f for f in files if f.exists()]
 
 
@@ -122,12 +123,22 @@ def test_no_external_ai_packages_in_dependency_manifests() -> None:
 
 
 def test_streamlit_config_disables_telemetry_and_binds_localhost() -> None:
-    # EDA-015: Parse TOML explicitly so comments/formatting cannot bypass assertions
-    config_path = REPO_ROOT / ".streamlit" / "config.toml"
-    assert config_path.exists(), "Missing .streamlit/config.toml"
-    parsed = tomllib.loads(config_path.read_text(encoding="utf-8"))
-    assert parsed.get("browser", {}).get("gatherUsageStats") is False
-    assert parsed.get("server", {}).get("address") == "127.0.0.1"
+    # EDA-015: Parse TOML explicitly so comments/formatting cannot bypass assertions.
+    # Local workstation profile preserves strict 127.0.0.1 loopback binding and telemetry opt-out.
+    local_config_path = REPO_ROOT / ".streamlit" / "config.local.toml"
+    assert local_config_path.exists(), "Missing .streamlit/config.local.toml"
+    local_parsed = tomllib.loads(local_config_path.read_text(encoding="utf-8"))
+    assert local_parsed.get("browser", {}).get("gatherUsageStats") is False
+    assert local_parsed.get("server", {}).get("address") == "127.0.0.1"
+
+    # Hosted profile (.streamlit/config.toml on studio-v2) disables telemetry and headless mode
+    # without pinning loopback so Streamlit Community Cloud can bind container interfaces.
+    hosted_config_path = REPO_ROOT / ".streamlit" / "config.toml"
+    assert hosted_config_path.exists(), "Missing .streamlit/config.toml"
+    hosted_parsed = tomllib.loads(hosted_config_path.read_text(encoding="utf-8"))
+    assert hosted_parsed.get("browser", {}).get("gatherUsageStats") is False
+    assert hosted_parsed.get("server", {}).get("headless") is True
+    assert "address" not in hosted_parsed.get("server", {})
 
 
 def test_app_isolates_validated_ml_from_global_cleaning_and_drops_xls() -> None:

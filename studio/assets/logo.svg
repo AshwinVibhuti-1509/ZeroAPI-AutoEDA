@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40" fill="none" role="img" aria-label="ZeroAPI AutoEDA Studio geometric emblem">
+  <!-- Scientific reproducibility hexagonal crystal frame -->
+  <polygon points="20,2.5 35.2,11.25 35.2,28.75 20,37.5 4.8,28.75 4.8,11.25"
+           fill="#211B30" stroke="#78629B" stroke-width="1.5"/>
+  <polygon points="20,5.5 32.6,12.75 32.6,27.25 20,34.5 7.4,27.25 7.4,12.75"
+           fill="none" stroke="#3B304B" stroke-width="1"/>
+  <!-- Data distribution bars -->
+  <rect x="11" y="21" width="3.5" height="7" rx="1" fill="#78629B"/>
+  <rect x="16.25" y="14" width="3.5" height="14" rx="1" fill="#B794F6"/>
+  <rect x="21.5" y="17.5" width="3.5" height="10.5" rx="1" fill="#E8A0BF"/>
+  <rect x="26.75" y="23" width="2.75" height="5" rx="1" fill="#D6BE91"/>
+  <!-- Analytical transformation curve / vector -->
+  <path d="M10.5 20.5 C14.5 11.5, 20.5 10.5, 29.5 17.5"
+        stroke="#F4F0FA" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="29.5" cy="17.5" r="2" fill="#D6BE91"/>
+</svg>
