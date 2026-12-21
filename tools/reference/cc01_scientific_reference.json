@@ -1,0 +1,402 @@
+{
+  "provenance": {
+    "source": "EDA-CC-01-Evidence/06-ml-workflows/ml_workflow_summary.json (scripts/verify_ml_workflows.py output)",
+    "source_sha256": "46b01c4c30eeceea29cc9cb0be66fede5f75bc01f2f74949dcf270279a119c37",
+    "evidence_archive_sha256": "6398b8ca68ea1766e307579d19314b363058d373f0b1037891a68f569742e2bc",
+    "baseline": "eda-m04-r2-accepted (d9917b4), content tree 85aa2b1c774ab93706c3f188db638bffd9b2e10efd6036dcb83837f71e8e0688",
+    "recorded_environment": "Windows 11, CPython 3.12.10, scikit-learn 1.10.0",
+    "note": "Values copied verbatim from the recorded CC-01 run; report_sha256 and timings are omitted because reports embed the application version."
+  },
+  "seed": 42,
+  "folds": 5,
+  "datasets": [
+    {
+      "dataset": "Metro Housing Market",
+      "task": "regression",
+      "target": "sale_price",
+      "excluded_id": "property_id",
+      "plan": {
+        "original_rows": 256,
+        "cohort_rows": 256,
+        "dropped_target_rows": 0,
+        "dev": 205,
+        "holdout": 51,
+        "achieved_holdout_size": 0.19921875,
+        "unique_groups": 250,
+        "duplicate_rows_grouped": 6,
+        "fold_val_sizes": [
+          41,
+          41,
+          41,
+          41,
+          41
+        ],
+        "dev_holdout_overlap_independent": 0,
+        "fold_overlaps_independent": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "plan_fingerprint": "f10534e4baf2d23bc5437de1679aac11ea8c86346d7d9ea258d602555dc1d883"
+      },
+      "cv_models_completed": 4,
+      "model_fold_fits_completed": 20,
+      "estimators": {
+        "Dummy Regressor (Mean)": "DummyRegressor",
+        "Dummy Regressor (Median)": "DummyRegressor",
+        "Linear Regression": "LinearRegression",
+        "Random Forest Regressor": "RandomForestRegressor"
+      },
+      "models": [
+        {
+          "model": "Dummy Regressor (Mean)",
+          "baseline": true,
+          "mae_fold_mean": 119706.21058893515,
+          "mae_fold_std": 20351.89322158064,
+          "mae_pooled": 119706.21058893517,
+          "rmse_fold_mean": 161210.4921507844,
+          "rmse_fold_std": 55113.15185751299,
+          "rmse_pooled": 168578.73645757805,
+          "r2_fold_mean": -0.04867278677582579,
+          "r2_fold_std": 0.03734372133355011,
+          "r2_pooled": -0.022604721972317332
+        },
+        {
+          "model": "Dummy Regressor (Median)",
+          "baseline": true,
+          "mae_fold_mean": 118802.19512195123,
+          "mae_fold_std": 23087.974183622722,
+          "mae_pooled": 118802.19512195121,
+          "rmse_fold_mean": 161311.2063244256,
+          "rmse_fold_std": 58566.62996747407,
+          "rmse_pooled": 169603.49466458242,
+          "r2_fold_mean": -0.04135489862251056,
+          "r2_fold_std": 0.06546153622066264,
+          "r2_pooled": -0.035074950008048056
+        },
+        {
+          "model": "Linear Regression",
+          "baseline": false,
+          "mae_fold_mean": 46784.49363403606,
+          "mae_fold_std": 8769.861546235363,
+          "mae_pooled": 46784.49363403605,
+          "rmse_fold_mean": 98686.76859113718,
+          "rmse_fold_std": 73742.28592415809,
+          "rmse_pooled": 118698.85459269136,
+          "r2_fold_mean": 0.6037678749566574,
+          "r2_fold_std": 0.3249297379308461,
+          "r2_pooled": 0.4930148234814681
+        },
+        {
+          "model": "Random Forest Regressor",
+          "baseline": false,
+          "mae_fold_mean": 56502.669935902566,
+          "mae_fold_std": 20676.87669902051,
+          "mae_pooled": 56502.669935902566,
+          "rmse_fold_mean": 121669.80521362419,
+          "rmse_fold_std": 90475.3769620299,
+          "rmse_pooled": 146123.8398409321,
+          "r2_fold_mean": 0.262225216659032,
+          "r2_fold_std": 0.938103829289254,
+          "r2_pooled": 0.23167607458190964
+        }
+      ],
+      "holdout": {
+        "model": "Random Forest Regressor",
+        "status": "completed",
+        "dev_size": 205,
+        "holdout_size": 51,
+        "metrics": {
+          "mae": 108431.82180712369,
+          "rmse": 363208.2640462773,
+          "r2": -0.06894055954739753
+        },
+        "consultations": {
+          "attempted": 1,
+          "completed": 1,
+          "failed": 0,
+          "unavailable": 0
+        }
+      },
+      "dataset_fingerprint": "ae2df739a654bd8e950dfc512835ffc80e7ac8c446b0ab7a4d4e4832cb3e27bf"
+    },
+    {
+      "dataset": "SaaS Customer Churn",
+      "task": "classification",
+      "target": "churned",
+      "excluded_id": "account_id",
+      "plan": {
+        "original_rows": 245,
+        "cohort_rows": 245,
+        "dropped_target_rows": 0,
+        "dev": 196,
+        "holdout": 49,
+        "achieved_holdout_size": 0.2,
+        "unique_groups": 240,
+        "duplicate_rows_grouped": 5,
+        "fold_val_sizes": [
+          40,
+          39,
+          39,
+          39,
+          39
+        ],
+        "dev_holdout_overlap_independent": 0,
+        "fold_overlaps_independent": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "plan_fingerprint": "a13ee9273a26d25fb385c8fb19079d6fa068fdccaf6aca917a7b1af3d6020a46"
+      },
+      "cv_models_completed": 4,
+      "model_fold_fits_completed": 20,
+      "estimators": {
+        "Dummy Classifier (Most Frequent)": "DummyClassifier",
+        "Dummy Classifier (Prior)": "DummyClassifier",
+        "Logistic Regression": "LogisticRegression",
+        "Random Forest Classifier": "RandomForestClassifier"
+      },
+      "models": [
+        {
+          "model": "Dummy Classifier (Most Frequent)",
+          "baseline": true,
+          "accuracy_fold_mean": 0.9184615384615384,
+          "accuracy_fold_std": 0.010320313742306731,
+          "accuracy_pooled": 0.9183673469387755,
+          "balanced_accuracy_fold_mean": 0.5,
+          "balanced_accuracy_fold_std": 0.0,
+          "balanced_accuracy_pooled": 0.5,
+          "macro_f1_fold_mean": 0.4787368421052631,
+          "macro_f1_fold_std": 0.002824506918947112,
+          "macro_f1_pooled": 0.4787234042553192,
+          "macro_precision_fold_mean": 0.4592307692307692,
+          "macro_precision_fold_std": 0.0051601568711533655,
+          "macro_precision_pooled": 0.45918367346938777,
+          "macro_recall_fold_mean": 0.5,
+          "macro_recall_fold_std": 0.0,
+          "macro_recall_pooled": 0.5
+        },
+        {
+          "model": "Dummy Classifier (Prior)",
+          "baseline": true,
+          "accuracy_fold_mean": 0.9184615384615384,
+          "accuracy_fold_std": 0.010320313742306731,
+          "accuracy_pooled": 0.9183673469387755,
+          "balanced_accuracy_fold_mean": 0.5,
+          "balanced_accuracy_fold_std": 0.0,
+          "balanced_accuracy_pooled": 0.5,
+          "macro_f1_fold_mean": 0.4787368421052631,
+          "macro_f1_fold_std": 0.002824506918947112,
+          "macro_f1_pooled": 0.4787234042553192,
+          "macro_precision_fold_mean": 0.4592307692307692,
+          "macro_precision_fold_std": 0.0051601568711533655,
+          "macro_precision_pooled": 0.45918367346938777,
+          "macro_recall_fold_mean": 0.5,
+          "macro_recall_fold_std": 0.0,
+          "macro_recall_pooled": 0.5
+        },
+        {
+          "model": "Logistic Regression",
+          "baseline": false,
+          "accuracy_fold_mean": 0.9133333333333333,
+          "accuracy_fold_std": 0.01337272288246698,
+          "accuracy_pooled": 0.9132653061224489,
+          "balanced_accuracy_fold_mean": 0.49722222222222223,
+          "balanced_accuracy_fold_std": 0.006211299937499418,
+          "balanced_accuracy_pooled": 0.49722222222222223,
+          "macro_f1_fold_mean": 0.4773314366998577,
+          "macro_f1_fold_std": 0.003662722862848734,
+          "macro_f1_pooled": 0.47733333333333333,
+          "macro_precision_fold_mean": 0.45902834008097165,
+          "macro_precision_fold_std": 0.005065989168834527,
+          "macro_precision_pooled": 0.45897435897435895,
+          "macro_recall_fold_mean": 0.49722222222222223,
+          "macro_recall_fold_std": 0.006211299937499418,
+          "macro_recall_pooled": 0.49722222222222223
+        },
+        {
+          "model": "Random Forest Classifier",
+          "baseline": false,
+          "accuracy_fold_mean": 0.9082051282051282,
+          "accuracy_fold_std": 0.013616326202412064,
+          "accuracy_pooled": 0.9081632653061225,
+          "balanced_accuracy_fold_mean": 0.49444444444444446,
+          "balanced_accuracy_fold_std": 0.007607257743127311,
+          "balanced_accuracy_pooled": 0.49444444444444446,
+          "macro_f1_fold_mean": 0.4759260312944523,
+          "macro_f1_fold_std": 0.0037303253639639207,
+          "macro_f1_pooled": 0.47593582887700536,
+          "macro_precision_fold_mean": 0.4588259109311741,
+          "macro_precision_fold_std": 0.004959720726096053,
+          "macro_precision_pooled": 0.4587628865979381,
+          "macro_recall_fold_mean": 0.49444444444444446,
+          "macro_recall_fold_std": 0.007607257743127311,
+          "macro_recall_pooled": 0.49444444444444446
+        }
+      ],
+      "holdout": {
+        "model": "Random Forest Classifier",
+        "status": "completed",
+        "dev_size": 196,
+        "holdout_size": 49,
+        "metrics": {
+          "accuracy": 0.9591836734693877,
+          "balanced_accuracy": 0.5,
+          "macro_f1": 0.4895833333333333,
+          "macro_precision": 0.47959183673469385,
+          "macro_recall": 0.5
+        },
+        "consultations": {
+          "attempted": 1,
+          "completed": 1,
+          "failed": 0,
+          "unavailable": 0
+        }
+      },
+      "dataset_fingerprint": "9a7c4b3e37119654467f65f49b8bfdcb88bdc8f4d77c69dbedc83cb42800646d"
+    },
+    {
+      "dataset": "Clinical Biomarkers",
+      "task": "classification",
+      "target": "risk_group",
+      "excluded_id": "patient_id",
+      "plan": {
+        "original_rows": 224,
+        "cohort_rows": 224,
+        "dropped_target_rows": 0,
+        "dev": 179,
+        "holdout": 45,
+        "achieved_holdout_size": 0.20089285714285715,
+        "unique_groups": 220,
+        "duplicate_rows_grouped": 4,
+        "fold_val_sizes": [
+          36,
+          36,
+          36,
+          36,
+          35
+        ],
+        "dev_holdout_overlap_independent": 0,
+        "fold_overlaps_independent": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "plan_fingerprint": "8d4ff077f0bfd8687e769f6b032bc7431014716f8a3610960bf2bb444cf7861e"
+      },
+      "cv_models_completed": 4,
+      "model_fold_fits_completed": 20,
+      "estimators": {
+        "Dummy Classifier (Most Frequent)": "DummyClassifier",
+        "Dummy Classifier (Prior)": "DummyClassifier",
+        "Logistic Regression": "LogisticRegression",
+        "Random Forest Classifier": "RandomForestClassifier"
+      },
+      "models": [
+        {
+          "model": "Dummy Classifier (Most Frequent)",
+          "baseline": true,
+          "accuracy_fold_mean": 0.6480952380952381,
+          "accuracy_fold_std": 0.013048256269922199,
+          "accuracy_pooled": 0.6480446927374302,
+          "balanced_accuracy_fold_mean": 0.3333333333333333,
+          "balanced_accuracy_fold_std": 0.0,
+          "balanced_accuracy_pooled": 0.3333333333333333,
+          "macro_f1_fold_mean": 0.26213909994155465,
+          "macro_f1_fold_std": 0.003189115168325259,
+          "macro_f1_pooled": 0.2621468926553672,
+          "macro_precision_fold_mean": 0.21603174603174602,
+          "macro_precision_fold_std": 0.004349418756640733,
+          "macro_precision_pooled": 0.21601489757914338,
+          "macro_recall_fold_mean": 0.3333333333333333,
+          "macro_recall_fold_std": 0.0,
+          "macro_recall_pooled": 0.3333333333333333
+        },
+        {
+          "model": "Dummy Classifier (Prior)",
+          "baseline": true,
+          "accuracy_fold_mean": 0.6480952380952381,
+          "accuracy_fold_std": 0.013048256269922199,
+          "accuracy_pooled": 0.6480446927374302,
+          "balanced_accuracy_fold_mean": 0.3333333333333333,
+          "balanced_accuracy_fold_std": 0.0,
+          "balanced_accuracy_pooled": 0.3333333333333333,
+          "macro_f1_fold_mean": 0.26213909994155465,
+          "macro_f1_fold_std": 0.003189115168325259,
+          "macro_f1_pooled": 0.2621468926553672,
+          "macro_precision_fold_mean": 0.21603174603174602,
+          "macro_precision_fold_std": 0.004349418756640733,
+          "macro_precision_pooled": 0.21601489757914338,
+          "macro_recall_fold_mean": 0.3333333333333333,
+          "macro_recall_fold_std": 0.0,
+          "macro_recall_pooled": 0.3333333333333333
+        },
+        {
+          "model": "Logistic Regression",
+          "baseline": false,
+          "accuracy_fold_mean": 0.944126984126984,
+          "accuracy_fold_std": 0.01965467818107467,
+          "accuracy_pooled": 0.9441340782122905,
+          "balanced_accuracy_fold_mean": 0.914573268921095,
+          "balanced_accuracy_fold_std": 0.0387140146364801,
+          "balanced_accuracy_pooled": 0.9144079123229082,
+          "macro_f1_fold_mean": 0.9180680877551965,
+          "macro_f1_fold_std": 0.03543515906292488,
+          "macro_f1_pooled": 0.9184371184371184,
+          "macro_precision_fold_mean": 0.9264814814814815,
+          "macro_precision_fold_std": 0.0445677302414558,
+          "macro_precision_pooled": 0.922846906435166,
+          "macro_recall_fold_mean": 0.914573268921095,
+          "macro_recall_fold_std": 0.0387140146364801,
+          "macro_recall_pooled": 0.9144079123229082
+        },
+        {
+          "model": "Random Forest Classifier",
+          "baseline": false,
+          "accuracy_fold_mean": 0.8944444444444445,
+          "accuracy_fold_std": 0.06631853547951844,
+          "accuracy_pooled": 0.8938547486033519,
+          "balanced_accuracy_fold_mean": 0.8198872785829309,
+          "balanced_accuracy_fold_std": 0.12328690556484115,
+          "balanced_accuracy_pooled": 0.8187383052659717,
+          "macro_f1_fold_mean": 0.8328195107830366,
+          "macro_f1_fold_std": 0.11657718747573338,
+          "macro_f1_pooled": 0.8435872459250602,
+          "macro_precision_fold_mean": 0.8947248307248307,
+          "macro_precision_fold_std": 0.061152628814925156,
+          "macro_precision_pooled": 0.8797979797979799,
+          "macro_recall_fold_mean": 0.8198872785829309,
+          "macro_recall_fold_std": 0.12328690556484115,
+          "macro_recall_pooled": 0.8187383052659717
+        }
+      ],
+      "holdout": {
+        "model": "Random Forest Classifier",
+        "status": "completed",
+        "dev_size": 179,
+        "holdout_size": 45,
+        "metrics": {
+          "accuracy": 0.8888888888888888,
+          "balanced_accuracy": 0.8717948717948718,
+          "macro_f1": 0.851510496671787,
+          "macro_precision": 0.8762626262626263,
+          "macro_recall": 0.8717948717948718
+        },
+        "consultations": {
+          "attempted": 1,
+          "completed": 1,
+          "failed": 0,
+          "unavailable": 0
+        }
+      },
+      "dataset_fingerprint": "7446174ea3e5d2b76d2f1bc2a31ee1bca5f9d86ff62d877c0744691bb3b30bf9"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+# ZeroAPI AutoEDA — EDA-M02-R2 Targeted Hardening Report (`v0.3.2-dev`)
+
+## 1. Summary
+Corrective milestone **EDA-M02-R2 (`v0.3.2-dev`)** closes all five targeted defects identified during independent audit of `v0.3.1-dev` (`EDA-054`, `EDA-056`, `EDA-057`, `EDA-058`, and `EDA-059`) while preserving all 8 accepted M01 production modules byte-identical to `v0.2.5`.
+
+## 2. Preserved Accepted Baseline
+- All 8 accepted M01 modules (`src/stats_core.py`, `src/data_loader.py`, `src/validation.py`, `src/transformers.py`, `src/health_report.py`, `src/visual_studio.py`, `src/ml_sandbox.py`, `src/utils.py`) remain **byte-identical** to `v0.2.5`.
+- All 73 M01 tests, 21 M02 tests, and 10 M02-R1 tests are preserved, with 4 new targeted R2 regression tests added (**108 total tests** across 9 test modules).
+- Zero external AI/LLM APIs, zero network inference SDKs, `server.address = "127.0.0.1"`, `browser.gatherUsageStats = false`, zero `eval`/`exec`/`pickle`.
+
+## 3. Corrective Changes Implemented (`EDA-054`, `EDA-056`, `EDA-057`, `EDA-058`, `EDA-059`)
+1. **`EDA-054` (P1 — `compute_row_keys` invocation)**: Fixed `compute_row_keys(df, subset)` -> `compute_row_keys(df[subset])` in `src/transformation_engine.py::_detect_subset_deduplication_conflicts()` to match the accepted M01 single-argument signature `compute_row_keys(df: pd.DataFrame)`.
+2. **`EDA-056` (P1 — Sample dataset fixture name)**: Replaced nonexistent `"Customer Subscription Churn"` with the canonical built-in dataset `"SaaS Customer Churn"` in `tests/test_transformation_engine.py::test_eda_056_cached_ml_result_attribution_detects_config_drift_and_preserves_across_exploratory_cleaning`.
+3. **`EDA-057` (P1 — Ownership-safe DataFrame cloning)**: Implemented `clone_dataframe_owned()` in `src/dataset_identity.py` allocating physically independent backing NumPy and ExtensionArray buffers (numeric/object arrays, nullable `IntegerArray`/`FloatingArray`/`BooleanArray` `_data` & `_mask`, `Categorical` codes & categories, `RangeIndex`/`MultiIndex`/`CategoricalIndex`/`DatetimeIndex`/`TimedeltaIndex`, and deep-copied `df.attrs`). Replaced all `df.copy(deep=True)` boundaries in `src/transformation_engine.py` with `clone_dataframe_owned()`, guaranteeing zero shared backing memory (`np.shares_memory == False`) even under Pandas Copy-on-Write (`pd.options.mode.copy_on_write = True`).
+4. **`EDA-058` (P1 — Explicit supported fingerprint type contract & temporal handling)**: Codified `SUPPORTED_FINGERPRINT_DTYPE_FAMILIES`, `UNSUPPORTED_FINGERPRINT_DTYPE_FAMILIES`, and `validate_dataframe_fingerprint_types()` in `src/dataset_identity.py` rejecting unsupported dtypes (`complex`, `longdouble`, `Period`, `Interval`, `Sparse`, unknown `ExtensionDtype`) even on 0-row or all-NA DataFrames; switched `pd.Timestamp` and `pd.Timedelta` encoding to unit-native `asm8.view("int64")` + `np.datetime_data(asm8.dtype)` to prevent nanosecond `OverflowError` on out-of-ns ranges (e.g. year 1500/2500 or 200,000-day deltas); added canonical timezone + DST `fold` + `utcoffset()` encoding and `datetime.time` support; rejected opaque/host-local `tzinfo`, custom primitive subclasses, and unpaired Unicode surrogates without `repr()` fallback.
+5. **`EDA-059` (P2 — Malformed Unicode recipe exception handling)**: Wrapped strict UTF-8 encoding/decoding and added recursive `_ensure_valid_utf8_str()` validation across `parse_recipe_json()`, `validate_recipe_dict()`, and `serialize_recipe_to_json()` in `src/transformation_recipe.py` so raw unpaired surrogates, JSON-escaped `\ud800`, and invalid UTF-8 bytes consistently raise `RecipeValidationError` rather than leaking `UnicodeEncodeError`/`UnicodeDecodeError`.
+
+## 4. Verification Status & Remaining Scope
+- Executed and passed in container (`Python 3.11.2`, stdlib-only): `py_compile`, `tests/test_zero_api_compliance.py` (7/7), cross-module AST scope/symbol audit across all 108 tests, strict stdlib JSON validation of `examples/example_cleaning_recipe.json`, M01 byte-identity audit (8/8), and deterministic `ZeroAPI-AutoEDA-EDA-M02-R2.zip` CRC/SHA-256 verification.
+- Pending independent local execution: scientific `pytest -v` suite (101 scientific tests alongside 7 stdlib tests = 108 total) and interactive Streamlit / network-isolated browser verification. See `docs/EDA-M02-TEST-RESULTS.md`.
+- EDA-M03, EDA-M04, and EDA-M05 have not been started.

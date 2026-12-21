@@ -1,0 +1,38 @@
+# ZeroAPI AutoEDA - continuous verification (EDA-M05).
+# Provided for the owner's future use. It has NOT been executed on any hosted runner; no CI result
+# is claimed for 1.0.0-rc.1. The Ubuntu job would be the first execution on Linux.
+name: verify
+
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+        python-version: ["3.12"]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install hash-pinned dependencies
+        run: python -m pip install --require-hashes --only-binary=:all: -r requirements/dev.lock.txt
+      - name: Verify (compile, pip check, lock, tests, compliance, scientific smoke, content tree)
+        run: python tools/verify.py --strict-lock --output verification-output
+      - name: Upload verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verification-${{ matrix.os }}-py${{ matrix.python-version }}
+          path: verification-output/

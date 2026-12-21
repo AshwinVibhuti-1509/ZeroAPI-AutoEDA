@@ -1,0 +1,2 @@
+# EDA-082: bytes are hashed exactly as stored; Git must never rewrite line endings.
+* -text

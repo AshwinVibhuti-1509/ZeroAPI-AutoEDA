@@ -1,0 +1,1846 @@
+{
+  "advisory_warnings": [
+    {
+      "attribution": "Step 1 (apply_recommended_fixes)",
+      "code": "NUMERIC_STD_REDUCTION",
+      "column": "lot_acres",
+      "column_id": "str:lot_acres",
+      "level": "warning",
+      "message": "Column 'lot_acres' standard deviation decreased by 84.6% (advisory threshold: 50.0%). Inspect whether capping, imputation, or row filtering compressed legitimate dispersion.",
+      "metric_name": "std_reduction_fraction",
+      "observed_value": 0.846364,
+      "threshold": 0.5
+    },
+    {
+      "attribution": null,
+      "code": "CORRELATION_SHIFT",
+      "column": "sqft_living vs sale_price",
+      "column_id": "str:sqft_living|str:sale_price",
+      "level": "warning",
+      "message": "Pearson correlation between 'sqft_living' and 'sale_price' changed by +0.339 (0.442 -> 0.780; advisory threshold: 0.30).",
+      "metric_name": "pearson_abs_delta",
+      "observed_value": 0.338504,
+      "threshold": 0.3
+    }
+  ],
+  "app_version": "0.4.2-dev",
+  "categorical_summaries": [
+    {
+      "analytical_role": "categorical",
+      "categories_introduced_count": 0,
+      "categories_removed_count": 0,
+      "category_labels_included": false,
+      "column": "district",
+      "column_id": "str:district",
+      "denominator_policy": "Calculated over non-missing typed observations; missing values reported separately.",
+      "distinct_counts": {
+        "cardinality_loss_fraction": 0.0,
+        "current": 4,
+        "delta": 0,
+        "original": 4
+      },
+      "missing_counts": {
+        "current": 0,
+        "original": 3
+      },
+      "nonmissing_counts": {
+        "current": 250,
+        "original": 253
+      },
+      "top_category_share": {
+        "current": 0.312,
+        "delta": 0.0076521739130434585,
+        "original": 0.30434782608695654
+      },
+      "tvd": {
+        "status": "available",
+        "unavailable_reason": null,
+        "value": 0.0076521739130434585
+      }
+    }
+  ],
+  "comparison_config": {
+    "advisory_thresholds": {
+      "warn_cardinality_loss_fraction": 0.5,
+      "warn_categorical_tvd": 0.2,
+      "warn_correlation_delta": 0.3,
+      "warn_ks_distance": 0.2,
+      "warn_row_removal_fraction": 0.1,
+      "warn_std_reduction_fraction": 0.5
+    },
+    "histogram_bins": 20,
+    "histogram_normalize": true,
+    "iqr_multiplier": 1.5,
+    "max_categorical_display_items": 15,
+    "max_correlation_columns": 20,
+    "min_correlation_pairs": 5,
+    "selected_correlation_columns": null,
+    "skew_threshold": 1.0,
+    "z_threshold": 3.0
+  },
+  "comparison_schema_version": 1,
+  "correlation_changes": {
+    "analyzed_column_ids": [
+      "str:property_id",
+      "str:sqft_living",
+      "str:bedrooms",
+      "str:lot_acres",
+      "str:home_age_years",
+      "str:transit_score",
+      "str:sale_price"
+    ],
+    "analyzed_columns": [
+      "property_id",
+      "sqft_living",
+      "bedrooms",
+      "lot_acres",
+      "home_age_years",
+      "transit_score",
+      "sale_price"
+    ],
+    "excluded_columns": [],
+    "min_valid_pairs": 5,
+    "pearson_pairs": [
+      {
+        "abs_delta": 0.0028926657114099023,
+        "col_a": "property_id",
+        "col_a_id": "str:property_id",
+        "col_b": "sqft_living",
+        "col_b_id": "str:sqft_living",
+        "current_r": -0.03281217070764445,
+        "current_valid_pairs": 250,
+        "method": "pearson",
+        "original_r": -0.02991950499623455,
+        "original_valid_pairs": 250,
+        "signed_delta": -0.0028926657114099023,
+        "status": "comparable",
+        "unavailable_reason": null
+      },
+      {
+        "abs_delta": 0.009488564466137314,
+        "col_a": "property_id",
+        "col_a_id": "str:property_id",
+        "col_b": "bedrooms",
+        "col_b_id": "str:bedrooms",
+        "current_r": -0.08075495494958622,
+        "current_valid_pairs": 250,
+        "method": "pearson",
+        "original_r": -0.09024351941572353,
+        "original_valid_pairs": 256,
+        "signed_delta": 0.009488564466137314,
+        "status": "comparable",
+        "unavailable_reason": null
+      },
+      {
+        "abs_delta": 0.011218612338148713,
+        "col_a": "property_id",
+        "col_a_id": "str:property_id",
+        "col_b": "lot_acres",
+        "col_b_id": "str:lot_acres",
+        "current_r": -0.05256507458758835,
+        "current_valid_pairs": 250,
+        "method": "pearson",
+        "original_r": -0.041346462249439636,
+        "original_valid_pairs": 256,
+        "signed_delta": -0.011218612338148713,
+        "status": "comparable",
+        "unavailable_reason": null
+      },
+      {
+        "abs_delta": 0.006238444985167034,
+        "col_a": "property_id",
+        "col_a_id": "str:property_id",
+        "col_b": "home_age_years",
+        "col_b_id": "str:home_age_years",
+        "current_r": -0.044765163503282246,
+        "current_valid_pairs": 250,
+        "method": "pearson",
+        "original_r": -0.03852671851811521,
+        "original_valid_pairs": 256,
+        "signed_delta": -0.006238444985167034,
+        "status": "comparable",
+        "unavailable_reason": null
+      },
+      {
+        "abs_delta": 0.021267364346149814,
+        "col_a": "property_id",
+        "col_a_id": "str:property_id",
+        "col_b": "transit_score",
+        "col_b_id": "str:transit_score",
+        "current_r": 0.09518666638260359,
+        "current_valid_pairs": 250,
+        "method": "pearson",
+        "original_r": 0.1164540307287534,
+        "original_valid_pairs": 252,
+        "signed_delta": -0.021267364346149814,
+        "status": "comparable",
+        "unavailable_reason": null
+      },
+      {
+        "abs_delta": 0.005886421983202064,
+        "col_a": "property_id",
+        "col_a_id": "str:property_id",
+        "col_b": "sale_price",
+        "col_b_id": "str:sale_price",
+        "current_r": -0.032385595542194306,
+        "current_valid_pairs": 250,
+        "method": "pearson",
+        "original_r": -0.03827201752539637,
+        "original_valid_pairs": 256,
+        "signed_delta": 0.005886421983202064,
+        "status": "comparable",
+        "unavailable_reason": null
+      },
+      {
+        "abs_delta": 0.015353829992673207,
+        "col_a": "sqft_living",
+        "col_a_id": "str:sqft_living",
+        "col_b": "bedrooms",
+        "col_b_id": "str:bedrooms",
+        "current_r": 0.7875428262255718,
+        "current_valid_pairs": 250,
+        "method": "pearson",
+        "original_r": 0.802896656218245,
+        "original_valid_pairs": 250,
+        "signed_delta": -0.015353829992673207,
+        "status": "comparable",
+        "unavailable_reason": null
+      },
+      {
+        "abs_delta": 0.017964920730540013,
+        "col_a": "sqft_living",
+        "col_a_id": "str:sqft_living",
+        "col_b": "lot_acres",
+        "col_b_id": "str:lot_acres",
+        "current_r": -0.08114654136361386,
+        "current_valid_pairs": 250,
+        "method": "pearson",
+        "original_r": -0.09911146209415388,
+        "original_valid_pairs": 250,
+        "signed_delta": 0.017964920730540013,
+        "status": "comparable",
+        "unavailable_reason": null
+      },
+      {
+        "abs_delta": 0.0009528294606513596,
+        "col_a": "sqft_living",
+        "col_a_id": "str:sqft_living",
+        "col_b": "home_age_years",
+        "col_b_id": "str:home_age_years",
+        "current_r": -0.04186015112141349,
+        "current_valid_pairs": 250,
+        "method": "pearson",
+        "original_r": -0.04281298058206485,
+        "original_valid_pairs": 250,
+        "signed_delta": 0.0009528294606513596,
+        "status": "comparable",
+        "unavailable_reason": null
+      },
+      {
+        "abs_delta": 0.01882606803626372,
+        "col_a": "sqft_living",
+        "col_a_id": "str:sqft_living",
+        "col_b": "transit_score",
+        "col_b_id": "str:transit_score",
+        "current_r": 0.003011372161310905,
+        "current_valid_pairs": 250,
+        "method": "pearson",
+        "original_r": -0.015814695874952815,
+        "original_valid_pairs": 246,
+        "signed_delta": 0.01882606803626372,
+        "status": "comparable",
+        "unavailable_reason": null
+      },
+      {
+        "abs_delta": 0.3385037291651281,
+        "col_a": "sqft_living",
+        "col_a_id": "str:sqft_living",
+        "col_b": "sale_price",
+        "col_b_id": "str:sale_price",
+        "current_r": 0.7804674592618674,
+        "current_valid_pairs": 250,
+        "method": "pearson",
+        "original_r": 0.44196373009673934,
+        "original_valid_pairs": 250,
+        "signed_delta": 0.3385037291651281,
+        "status": "comparable",
+        "unavailable_reason": null
+      },
+      {
+        "abs_delta": 0.00184063819023636,
+        "col_a": "bedrooms",
+        "col_a_id": "str:bedrooms",
+        "col_b": "lot_acres",
+        "col_b_id": "str:lot_acres",
+        "current_r": -0.08158033893361452,
+        "current_valid_pairs": 250,
+        "method": "pearson",
+        "original_r": -0.08342097712385088,
+        "original_valid_pairs": 256,
+        "signed_delta": 0.00184063819023636,
+        "status": "comparable",
+        "unavailable_reason": null
+      },
+      {
+        "abs_delta": 0.003402274797955851,
+        "col_a": "bedrooms",
+        "col_a_id": "str:bedrooms",
+        "col_b": "home_age_years",
+        "col_b_id": "str:home_age_years",
+        "current_r": -0.0344304297937618,
+        "current_valid_pairs": 250,
+        "method": "pearson",
+        "original_r": -0.031028154995805947,
+        "original_valid_pairs": 256,
+        "signed_delta": -0.003402274797955851,
+        "status": "comparable",
+        "unavailable_reason": null
+      },
+      {
+        "abs_delta": 0.019379796804844033,
+        "col_a": "bedrooms",
+        "col_a_id": "str:bedrooms",
+        "col_b": "transit_score",
+        "col_b_id": "str:transit_score",
+        "current_r": 0.024654105651842142,
+        "current_valid_pairs": 250,
+        "method": "pearson",
+        "original_r": 0.005274308846998108,
+        "original_valid_pairs": 252,
+        "signed_delta": 0.019379796804844033,
+        "status": "comparable",
+        "unavailable_reason": null
+      },
+      {
+        "abs_delta": 0.28546120677183,
+        "col_a": "bedrooms",
+        "col_a_id": "str:bedrooms",
+        "col_b": "sale_price",
+        "col_b_id": "str:sale_price",
+        "current_r": 0.7110922070976124,
+        "current_valid_pairs": 250,
+        "method": "pearson",
+        "original_r": 0.42563100032578244,
+        "original_valid_pairs": 256,
+        "signed_delta": 0.28546120677183,
+        "status": "comparable",
+        "unavailable_reason": null
+      },
+      {
+        "abs_delta": 0.029812456019478885,
+        "col_a": "lot_acres",
+        "col_a_id": "str:lot_acres",
+        "col_b": "home_age_years",
+        "col_b_id": "str:home_age_years",
+        "current_r": -0.03140804048032662,
+        "current_valid_pairs": 250,
+        "method": "pearson",
+        "original_r": -0.0015955844608477317,
+        "original_valid_pairs": 256,
+        "signed_delta": -0.029812456019478885,
+        "status": "comparable",
+        "unavailable_reason": null
+      },
+      {
+        "abs_delta": 0.03441942838141945,
+        "col_a": "lot_acres",
+        "col_a_id": "str:lot_acres",
+        "col_b": "transit_score",
+        "col_b_id": "str:transit_score",
+        "current_r": -0.0903507559596087,
+        "current_valid_pairs": 250,
+        "method": "pearson",
+        "original_r": -0.055931327578189256,
+        "original_valid_pairs": 252,
+        "signed_delta": -0.03441942838141945,
+        "status": "comparable",
+        "unavailable_reason": null
+      },
+      {
+        "abs_delta": 0.05534368453038634,
+        "col_a": "lot_acres",
+        "col_a_id": "str:lot_acres",
+        "col_b": "sale_price",
+        "col_b_id": "str:sale_price",
+        "current_r": 0.021295684019685422,
+        "current_valid_pairs": 250,
+        "method": "pearson",
+        "original_r": -0.03404800051070092,
+        "original_valid_pairs": 256,
+        "signed_delta": 0.05534368453038634,
+        "status": "comparable",
+        "unavailable_reason": null
+      },
+      {
+        "abs_delta": 0.010212809591198246,
+        "col_a": "home_age_years",
+        "col_a_id": "str:home_age_years",
+        "col_b": "transit_score",
+        "col_b_id": "str:transit_score",
+        "current_r": 0.08659606221248875,
+        "current_valid_pairs": 250,
+        "method": "pearson",
+        "original_r": 0.096808871803687,
+        "original_valid_pairs": 252,
+        "signed_delta": -0.010212809591198246,
+        "status": "comparable",
+        "unavailable_reason": null
+      },
+      {
+        "abs_delta": 0.05077136487618175,
+        "col_a": "home_age_years",
+        "col_a_id": "str:home_age_years",
+        "col_b": "sale_price",
+        "col_b_id": "str:sale_price",
+        "current_r": -0.2749653301295055,
+        "current_valid_pairs": 250,
+        "method": "pearson",
+        "original_r": -0.22419396525332377,
+        "original_valid_pairs": 256,
+        "signed_delta": -0.05077136487618175,
+        "status": "comparable",
+        "unavailable_reason": null
+      },
+      {
+        "abs_delta": 0.10490176883780622,
+        "col_a": "transit_score",
+        "col_a_id": "str:transit_score",
+        "col_b": "sale_price",
+        "col_b_id": "str:sale_price",
+        "current_r": 0.13103875513704963,
+        "current_valid_pairs": 250,
+        "method": "pearson",
+        "original_r": 0.026136986299243416,
+        "original_valid_pairs": 252,
+        "signed_delta": 0.10490176883780622,
+        "status": "comparable",
+        "unavailable_reason": null
+      }
+    ],
+    "spearman_pairs": [
+      {
+        "abs_delta": 0.0045628466113302735,
+        "col_a": "property_id",
+        "col_a_id": "str:property_id",
+        "col_b": "sqft_living",
+        "col_b_id": "str:sqft_living",
+        "current_r": -0.07530718937714825,
+        "current_valid_pairs": 250,
+        "method": "spearman",
+        "original_r": -0.07987003598847853,
+        "original_valid_pairs": 250,
+        "signed_delta": 0.0045628466113302735,
+        "status": "comparable",
+        "unavailable_reason": null
+      },
+      {
+        "abs_delta": 0.009317236946873378,
+        "col_a": "property_id",
+        "col_a_id": "str:property_id",
+        "col_b": "bedrooms",
+        "col_b_id": "str:bedrooms",
+        "current_r": -0.07667596916208196,
+        "current_valid_pairs": 250,
+        "method": "spearman",
+        "original_r": -0.08599320610895533,
+        "original_valid_pairs": 256,
+        "signed_delta": 0.009317236946873378,
+        "status": "comparable",
+        "unavailable_reason": null
+      },
+      {
+        "abs_delta": 0.00126866554910407,
+        "col_a": "property_id",
+        "col_a_id": "str:property_id",
+        "col_b": "lot_acres",
+        "col_b_id": "str:lot_acres",
+        "current_r": -0.042959089547216625,
+        "current_valid_pairs": 250,
+        "method": "spearman",
+        "original_r": -0.044227755096320695,
+        "original_valid_pairs": 256,
+        "signed_delta": 0.00126866554910407,
+        "status": "comparable",
+        "unavailable_reason": null
+      },
+      {
+        "abs_delta": 0.007562582761297988,
+        "col_a": "property_id",
+        "col_a_id": "str:property_id",
+        "col_b": "home_age_years",
+        "col_b_id": "str:home_age_years",
+        "current_r": -0.04344956548996119,
+        "current_valid_pairs": 250,
+        "method": "spearman",
+        "original_r": -0.035886982728663204,
+        "original_valid_pairs": 256,
+        "signed_delta": -0.007562582761297988,
+        "status": "comparable",
+        "unavailable_reason": null
+      },
+      {
+        "abs_delta": 0.016371028728204354,
+        "col_a": "property_id",
+        "col_a_id": "str:property_id",
+        "col_b": "transit_score",
+        "col_b_id": "str:transit_score",
+        "current_r": 0.08981051868792456,
+        "current_valid_pairs": 250,
+        "method": "spearman",
+        "original_r": 0.10618154741612891,
+        "original_valid_pairs": 252,
+        "signed_delta": -0.016371028728204354,
+        "status": "comparable",
+        "unavailable_reason": null
+      },
+      {
+        "abs_delta": 0.0050867228967909905,
+        "col_a": "property_id",
+        "col_a_id": "str:property_id",
+        "col_b": "sale_price",
+        "col_b_id": "str:sale_price",
+        "current_r": -0.07356711232173854,
+        "current_valid_pairs": 250,
+        "method": "spearman",
+        "original_r": -0.07865383521852953,
+        "original_valid_pairs": 256,
+        "signed_delta": 0.0050867228967909905,
+        "status": "comparable",
+        "unavailable_reason": null
+      },
+      {
+        "abs_delta": 0.015303636313722668,
+        "col_a": "sqft_living",
+        "col_a_id": "str:sqft_living",
+        "col_b": "bedrooms",
+        "col_b_id": "str:bedrooms",
+        "current_r": 0.7882823351130376,
+        "current_valid_pairs": 250,
+        "method": "spearman",
+        "original_r": 0.8035859714267602,
+        "original_valid_pairs": 250,
+        "signed_delta": -0.015303636313722668,
+        "status": "comparable",
+        "unavailable_reason": null
+      },
+      {
+        "abs_delta": 0.007407379617062424,
+        "col_a": "sqft_living",
+        "col_a_id": "str:sqft_living",
+        "col_b": "lot_acres",
+        "col_b_id": "str:lot_acres",
+        "current_r": -0.024152844018795774,
+        "current_valid_pairs": 250,
+        "method": "spearman",
+        "original_r": -0.0315602236358582,
+        "original_valid_pairs": 250,
+        "signed_delta": 0.007407379617062424,
+        "status": "comparable",
+        "unavailable_reason": null
+      },
+      {
+        "abs_delta": 0.004308707244603312,
+        "col_a": "sqft_living",
+        "col_a_id": "str:sqft_living",
+        "col_b": "home_age_years",
+        "col_b_id": "str:home_age_years",
+        "current_r": -0.04254369648442273,
+        "current_valid_pairs": 250,
+        "method": "spearman",
+        "original_r": -0.04685240372902604,
+        "original_valid_pairs": 250,
+        "signed_delta": 0.004308707244603312,
+        "status": "comparable",
+        "unavailable_reason": null
+      },
+      {
+        "abs_delta": 0.02404169594982167,
+        "col_a": "sqft_living",
+        "col_a_id": "str:sqft_living",
+        "col_b": "transit_score",
+        "col_b_id": "str:transit_score",
+        "current_r": -0.0032476316232925647,
+        "current_valid_pairs": 250,
+        "method": "spearman",
+        "original_r": -0.027289327573114235,
+        "original_valid_pairs": 246,
+        "signed_delta": 0.02404169594982167,
+        "status": "comparable",
+        "unavailable_reason": null
+      },
+      {
+        "abs_delta": 0.022962040694573194,
+        "col_a": "sqft_living",
+        "col_a_id": "str:sqft_living",
+        "col_b": "sale_price",
+        "col_b_id": "str:sale_price",
+        "current_r": 0.8135995001885942,
+        "current_valid_pairs": 250,
+        "method": "spearman",
+        "original_r": 0.8365615408831674,
+        "original_valid_pairs": 250,
+        "signed_delta": -0.022962040694573194,
+        "status": "comparable",
+        "unavailable_reason": null
+      },
+      {
+        "abs_delta": 0.005307219195140815,
+        "col_a": "bedrooms",
+        "col_a_id": "str:bedrooms",
+        "col_b": "lot_acres",
+        "col_b_id": "str:lot_acres",
+        "current_r": -0.02344047507004825,
+        "current_valid_pairs": 250,
+        "method": "spearman",
+        "original_r": -0.018133255874907436,
+        "original_valid_pairs": 256,
+        "signed_delta": -0.005307219195140815,
+        "status": "comparable",
+        "unavailable_reason": null
+      },
+      {
+        "abs_delta": 0.003268630157208109,
+        "col_a": "bedrooms",
+        "col_a_id": "str:bedrooms",
+        "col_b": "home_age_years",
+        "col_b_id": "str:home_age_years",
+        "current_r": -0.03565725735214017,
+        "current_valid_pairs": 250,
+        "method": "spearman",
+        "original_r": -0.03238862719493206,
+        "original_valid_pairs": 256,
+        "signed_delta": -0.003268630157208109,
+        "status": "comparable",
+        "unavailable_reason": null
+      },
+      {
+        "abs_delta": 0.013422389013719054,
+        "col_a": "bedrooms",
+        "col_a_id": "str:bedrooms",
+        "col_b": "transit_score",
+        "col_b_id": "str:transit_score",
+        "current_r": 0.027879772371564235,
+        "current_valid_pairs": 250,
+        "method": "spearman",
+        "original_r": 0.014457383357845181,
+        "original_valid_pairs": 252,
+        "signed_delta": 0.013422389013719054,
+        "status": "comparable",
+        "unavailable_reason": null
+      },
+      {
+        "abs_delta": 0.004831499442837228,
+        "col_a": "bedrooms",
+        "col_a_id": "str:bedrooms",
+        "col_b": "sale_price",
+        "col_b_id": "str:sale_price",
+        "current_r": 0.7420538290061092,
+        "current_valid_pairs": 250,
+        "method": "spearman",
+        "original_r": 0.7372223295632719,
+        "original_valid_pairs": 256,
+        "signed_delta": 0.004831499442837228,
+        "status": "comparable",
+        "unavailable_reason": null
+      },
+      {
+        "abs_delta": 0.01243661534544115,
+        "col_a": "lot_acres",
+        "col_a_id": "str:lot_acres",
+        "col_b": "home_age_years",
+        "col_b_id": "str:home_age_years",
+        "current_r": -0.03708679318244905,
+        "current_valid_pairs": 250,
+        "method": "spearman",
+        "original_r": -0.0246501778370079,
+        "original_valid_pairs": 256,
+        "signed_delta": -0.01243661534544115,
+        "status": "comparable",
+        "unavailable_reason": null
+      },
+      {
+        "abs_delta": 0.0072353557492259996,
+        "col_a": "lot_acres",
+        "col_a_id": "str:lot_acres",
+        "col_b": "transit_score",
+        "col_b_id": "str:transit_score",
+        "current_r": -0.05755673172772704,
+        "current_valid_pairs": 250,
+        "method": "spearman",
+        "original_r": -0.05032137597850104,
+        "original_valid_pairs": 252,
+        "signed_delta": -0.0072353557492259996,
+        "status": "comparable",
+        "unavailable_reason": null
+      },
+      {
+        "abs_delta": 0.01104295133859224,
+        "col_a": "lot_acres",
+        "col_a_id": "str:lot_acres",
+        "col_b": "sale_price",
+        "col_b_id": "str:sale_price",
+        "current_r": 0.04145551134144735,
+        "current_valid_pairs": 250,
+        "method": "spearman",
+        "original_r": 0.03041256000285511,
+        "original_valid_pairs": 256,
+        "signed_delta": 0.01104295133859224,
+        "status": "comparable",
+        "unavailable_reason": null
+      },
+      {
+        "abs_delta": 0.006324847131382816,
+        "col_a": "home_age_years",
+        "col_a_id": "str:home_age_years",
+        "col_b": "transit_score",
+        "col_b_id": "str:transit_score",
+        "current_r": 0.0841708167319667,
+        "current_valid_pairs": 250,
+        "method": "spearman",
+        "original_r": 0.09049566386334952,
+        "original_valid_pairs": 252,
+        "signed_delta": -0.006324847131382816,
+        "status": "comparable",
+        "unavailable_reason": null
+      },
+      {
+        "abs_delta": 0.000729130555817803,
+        "col_a": "home_age_years",
+        "col_a_id": "str:home_age_years",
+        "col_b": "sale_price",
+        "col_b_id": "str:sale_price",
+        "current_r": -0.2767884752815185,
+        "current_valid_pairs": 250,
+        "method": "spearman",
+        "original_r": -0.2775176058373363,
+        "original_valid_pairs": 256,
+        "signed_delta": 0.000729130555817803,
+        "status": "comparable",
+        "unavailable_reason": null
+      },
+      {
+        "abs_delta": 0.024951323450373014,
+        "col_a": "transit_score",
+        "col_a_id": "str:transit_score",
+        "col_b": "sale_price",
+        "col_b_id": "str:sale_price",
+        "current_r": 0.1328695336365645,
+        "current_valid_pairs": 250,
+        "method": "spearman",
+        "original_r": 0.1079182101861915,
+        "original_valid_pairs": 252,
+        "signed_delta": 0.024951323450373014,
+        "status": "comparable",
+        "unavailable_reason": null
+      }
+    ],
+    "truncated_columns": [],
+    "truncation_note": null
+  },
+  "dataset_identity": {
+    "current_fingerprint": "32f52657326b76b650ed93028b78d8d20ba4a59c6872bf0e0fb6706be5dd5634",
+    "current_shape": [
+      250,
+      8
+    ],
+    "dataset_name": "Metro Housing Market",
+    "datasets_identical": false,
+    "fingerprint_schema_version": 3,
+    "original_fingerprint": "ae2df739a654bd8e950dfc512835ffc80e7ac8c446b0ab7a4d4e4832cb3e27bf",
+    "original_shape": [
+      256,
+      8
+    ]
+  },
+  "limitations": [
+    "Comparisons are purely descriptive over dependent original and transformed samples; no hypothesis tests, p-values, or causal claims are reported.",
+    "Advisory warning thresholds are configurable application defaults, not universal statistical standards.",
+    "No single composite quality score is computed; dataset quality changes are multidimensional.",
+    "Wasserstein distances are expressed in each feature's native units and must not be aggregated across incompatible features."
+  ],
+  "missingness_comparison": [
+    {
+      "attribution": "no_change",
+      "attribution_note": "Missing-value count is unchanged between original and current states.",
+      "column": "property_id",
+      "column_id": "str:property_id",
+      "current_missing": 0,
+      "current_missing_pct": 0.0,
+      "current_row_denominator": 250,
+      "missing_count_delta": 0,
+      "missing_pct_point_delta": 0.0,
+      "original_missing": 0,
+      "original_missing_pct": 0.0,
+      "original_row_denominator": 256,
+      "status": "shared"
+    },
+    {
+      "attribution": "imputation",
+      "attribution_note": "Imputation filled 6 missing cell(s) in this column, matching the entire net missingness reduction; concurrent row-removal step(s) did not reduce missing count in this column.",
+      "column": "sqft_living",
+      "column_id": "str:sqft_living",
+      "current_missing": 0,
+      "current_missing_pct": 0.0,
+      "current_row_denominator": 250,
+      "missing_count_delta": -6,
+      "missing_pct_point_delta": -2.34375,
+      "original_missing": 6,
+      "original_missing_pct": 2.34375,
+      "original_row_denominator": 256,
+      "status": "shared"
+    },
+    {
+      "attribution": "no_change",
+      "attribution_note": "Missing-value count is unchanged between original and current states.",
+      "column": "bedrooms",
+      "column_id": "str:bedrooms",
+      "current_missing": 0,
+      "current_missing_pct": 0.0,
+      "current_row_denominator": 250,
+      "missing_count_delta": 0,
+      "missing_pct_point_delta": 0.0,
+      "original_missing": 0,
+      "original_missing_pct": 0.0,
+      "original_row_denominator": 256,
+      "status": "shared"
+    },
+    {
+      "attribution": "no_change",
+      "attribution_note": "Missing-value count is unchanged between original and current states.",
+      "column": "lot_acres",
+      "column_id": "str:lot_acres",
+      "current_missing": 0,
+      "current_missing_pct": 0.0,
+      "current_row_denominator": 250,
+      "missing_count_delta": 0,
+      "missing_pct_point_delta": 0.0,
+      "original_missing": 0,
+      "original_missing_pct": 0.0,
+      "original_row_denominator": 256,
+      "status": "shared"
+    },
+    {
+      "attribution": "no_change",
+      "attribution_note": "Missing-value count is unchanged between original and current states.",
+      "column": "home_age_years",
+      "column_id": "str:home_age_years",
+      "current_missing": 0,
+      "current_missing_pct": 0.0,
+      "current_row_denominator": 250,
+      "missing_count_delta": 0,
+      "missing_pct_point_delta": 0.0,
+      "original_missing": 0,
+      "original_missing_pct": 0.0,
+      "original_row_denominator": 256,
+      "status": "shared"
+    },
+    {
+      "attribution": "imputation",
+      "attribution_note": "Imputation filled 4 missing cell(s) in this column, matching the entire net missingness reduction; concurrent row-removal step(s) did not reduce missing count in this column.",
+      "column": "transit_score",
+      "column_id": "str:transit_score",
+      "current_missing": 0,
+      "current_missing_pct": 0.0,
+      "current_row_denominator": 250,
+      "missing_count_delta": -4,
+      "missing_pct_point_delta": -1.5625,
+      "original_missing": 4,
+      "original_missing_pct": 1.5625,
+      "original_row_denominator": 256,
+      "status": "shared"
+    },
+    {
+      "attribution": "imputation",
+      "attribution_note": "Imputation filled 3 missing cell(s) in this column, matching the entire net missingness reduction; concurrent row-removal step(s) did not reduce missing count in this column.",
+      "column": "district",
+      "column_id": "str:district",
+      "current_missing": 0,
+      "current_missing_pct": 0.0,
+      "current_row_denominator": 250,
+      "missing_count_delta": -3,
+      "missing_pct_point_delta": -1.171875,
+      "original_missing": 3,
+      "original_missing_pct": 1.171875,
+      "original_row_denominator": 256,
+      "status": "shared"
+    },
+    {
+      "attribution": "no_change",
+      "attribution_note": "Missing-value count is unchanged between original and current states.",
+      "column": "sale_price",
+      "column_id": "str:sale_price",
+      "current_missing": 0,
+      "current_missing_pct": 0.0,
+      "current_row_denominator": 250,
+      "missing_count_delta": 0,
+      "missing_pct_point_delta": 0.0,
+      "original_missing": 0,
+      "original_missing_pct": 0.0,
+      "original_row_denominator": 256,
+      "status": "shared"
+    }
+  ],
+  "numerical_distributions": [
+    {
+      "column": "property_id",
+      "column_id": "str:property_id",
+      "degenerate_zero_iqr": {
+        "current": false,
+        "original": false
+      },
+      "finite_counts": {
+        "current": 250,
+        "original": 256
+      },
+      "histogram": {
+        "bin_reduction_note": null,
+        "effective_bin_count": 20,
+        "is_constant": false,
+        "normalized": true,
+        "requested_bin_count": 20,
+        "status": "available",
+        "unavailable_reason": null
+      },
+      "infinite_counts": {
+        "current": 0,
+        "original": 0
+      },
+      "iqr": {
+        "current": 124.5,
+        "delta": 0.0,
+        "original": 124.5
+      },
+      "ks_distance": {
+        "status": "available",
+        "unavailable_reason": null,
+        "value": 0.01053125
+      },
+      "max": {
+        "current": 10250.0,
+        "delta": 0.0,
+        "original": 10250.0
+      },
+      "mean": {
+        "current": 10125.5,
+        "delta": 1.59765625,
+        "original": 10123.90234375
+      },
+      "median": {
+        "current": 10125.5,
+        "delta": 2.0,
+        "original": 10123.5
+      },
+      "min": {
+        "current": 10001.0,
+        "delta": 0.0,
+        "original": 10001.0
+      },
+      "missing_counts": {
+        "current": 0,
+        "original": 0
+      },
+      "notes": [],
+      "numerical_overflow": {
+        "current": false,
+        "original": false
+      },
+      "outliers": {
+        "combined": {
+          "current": 0,
+          "original": 0
+        },
+        "iqr": {
+          "current": 0,
+          "original": 0
+        },
+        "zscore": {
+          "current": 0,
+          "original": 0
+        }
+      },
+      "skewness": {
+        "current": 0.0,
+        "delta": -0.019677432596159526,
+        "original": 0.019677432596159526
+      },
+      "status": "comparable",
+      "std": {
+        "current": 72.31297716638879,
+        "delta": -0.28396433980636004,
+        "original": 72.59694150619515,
+        "reduction_fraction": 0.003911519327327689
+      },
+      "unavailable_reason": null,
+      "wasserstein_distance": {
+        "status": "available",
+        "unavailable_reason": null,
+        "unit_note": "Expressed in the original feature's units; do not aggregate across incompatible features.",
+        "value": 1.59821875
+      }
+    },
+    {
+      "column": "sqft_living",
+      "column_id": "str:sqft_living",
+      "degenerate_zero_iqr": {
+        "current": false,
+        "original": false
+      },
+      "finite_counts": {
+        "current": 250,
+        "original": 250
+      },
+      "histogram": {
+        "bin_reduction_note": null,
+        "effective_bin_count": 20,
+        "is_constant": false,
+        "normalized": true,
+        "requested_bin_count": 20,
+        "status": "available",
+        "unavailable_reason": null
+      },
+      "infinite_counts": {
+        "current": 0,
+        "original": 0
+      },
+      "iqr": {
+        "current": 603.0,
+        "delta": -28.25,
+        "original": 631.25
+      },
+      "ks_distance": {
+        "status": "available",
+        "unavailable_reason": null,
+        "value": 0.012
+      },
+      "max": {
+        "current": 3012.0,
+        "delta": -353.0,
+        "original": 3365.0
+      },
+      "mean": {
+        "current": 1832.136,
+        "delta": -3.888,
+        "original": 1836.024
+      },
+      "median": {
+        "current": 1805.0,
+        "delta": 0.0,
+        "original": 1805.0
+      },
+      "min": {
+        "current": 733.0,
+        "delta": 0.0,
+        "original": 733.0
+      },
+      "missing_counts": {
+        "current": 0,
+        "original": 6
+      },
+      "notes": [],
+      "numerical_overflow": {
+        "current": false,
+        "original": false
+      },
+      "outliers": {
+        "combined": {
+          "current": 0,
+          "original": 3
+        },
+        "iqr": {
+          "current": 0,
+          "original": 3
+        },
+        "zscore": {
+          "current": 0,
+          "original": 2
+        }
+      },
+      "skewness": {
+        "current": 0.29368688235847673,
+        "delta": -0.10806650695194564,
+        "original": 0.40175338931042237
+      },
+      "status": "comparable",
+      "std": {
+        "current": 467.6533460935031,
+        "delta": -13.833815699921672,
+        "original": 481.4871617934248,
+        "reduction_fraction": 0.028731432107959035
+      },
+      "unavailable_reason": null,
+      "wasserstein_distance": {
+        "status": "available",
+        "unavailable_reason": null,
+        "unit_note": "Expressed in the original feature's units; do not aggregate across incompatible features.",
+        "value": 12.056000000000003
+      }
+    },
+    {
+      "column": "bedrooms",
+      "column_id": "str:bedrooms",
+      "degenerate_zero_iqr": {
+        "current": false,
+        "original": false
+      },
+      "finite_counts": {
+        "current": 250,
+        "original": 256
+      },
+      "histogram": {
+        "bin_reduction_note": null,
+        "effective_bin_count": 20,
+        "is_constant": false,
+        "normalized": true,
+        "requested_bin_count": 20,
+        "status": "available",
+        "unavailable_reason": null
+      },
+      "infinite_counts": {
+        "current": 0,
+        "original": 0
+      },
+      "iqr": {
+        "current": 2.0,
+        "delta": 0.0,
+        "original": 2.0
+      },
+      "ks_distance": {
+        "status": "available",
+        "unavailable_reason": null,
+        "value": 0.00246875
+      },
+      "max": {
+        "current": 6.0,
+        "delta": 0.0,
+        "original": 6.0
+      },
+      "mean": {
+        "current": 2.924,
+        "delta": 0.002125,
+        "original": 2.921875
+      },
+      "median": {
+        "current": 3.0,
+        "delta": 0.0,
+        "original": 3.0
+      },
+      "min": {
+        "current": 1.0,
+        "delta": 0.0,
+        "original": 1.0
+      },
+      "missing_counts": {
+        "current": 0,
+        "original": 0
+      },
+      "notes": [],
+      "numerical_overflow": {
+        "current": false,
+        "original": false
+      },
+      "outliers": {
+        "combined": {
+          "current": 0,
+          "original": 0
+        },
+        "iqr": {
+          "current": 0,
+          "original": 0
+        },
+        "zscore": {
+          "current": 0,
+          "original": 0
+        }
+      },
+      "skewness": {
+        "current": 0.0462978002894212,
+        "delta": -0.008019824624677103,
+        "original": 0.054317624914098306
+      },
+      "status": "comparable",
+      "std": {
+        "current": 1.044311421646592,
+        "delta": -0.004380574108493462,
+        "original": 1.0486919957550855,
+        "reduction_fraction": 0.00417717892977655
+      },
+      "unavailable_reason": null,
+      "wasserstein_distance": {
+        "status": "available",
+        "unavailable_reason": null,
+        "unit_note": "Expressed in the original feature's units; do not aggregate across incompatible features.",
+        "value": 0.006937500000000069
+      }
+    },
+    {
+      "column": "lot_acres",
+      "column_id": "str:lot_acres",
+      "degenerate_zero_iqr": {
+        "current": false,
+        "original": false
+      },
+      "finite_counts": {
+        "current": 250,
+        "original": 256
+      },
+      "histogram": {
+        "bin_reduction_note": null,
+        "effective_bin_count": 20,
+        "is_constant": false,
+        "normalized": true,
+        "requested_bin_count": 20,
+        "status": "available",
+        "unavailable_reason": null
+      },
+      "infinite_counts": {
+        "current": 0,
+        "original": 0
+      },
+      "iqr": {
+        "current": 0.28425,
+        "delta": 0.0014999999999999458,
+        "original": 0.28275000000000006
+      },
+      "ks_distance": {
+        "status": "available",
+        "unavailable_reason": null,
+        "value": 0.078125
+      },
+      "max": {
+        "current": 0.831875,
+        "delta": -18.368125,
+        "original": 19.2
+      },
+      "mean": {
+        "current": 0.30309,
+        "delta": -0.15128890625,
+        "original": 0.45437890625
+      },
+      "median": {
+        "current": 0.228,
+        "delta": 0.01100000000000001,
+        "original": 0.217
+      },
+      "min": {
+        "current": 0.02,
+        "delta": 0.0,
+        "original": 0.02
+      },
+      "missing_counts": {
+        "current": 0,
+        "original": 0
+      },
+      "notes": [],
+      "numerical_overflow": {
+        "current": false,
+        "original": false
+      },
+      "outliers": {
+        "combined": {
+          "current": 0,
+          "original": 20
+        },
+        "iqr": {
+          "current": 0,
+          "original": 20
+        },
+        "zscore": {
+          "current": 0,
+          "original": 2
+        }
+      },
+      "skewness": {
+        "current": 1.0746158854540453,
+        "delta": -9.758302943473405,
+        "original": 10.83291882892745
+      },
+      "status": "comparable",
+      "std": {
+        "current": 0.23143333967441126,
+        "delta": -1.2749413920366666,
+        "original": 1.5063747317110778,
+        "reduction_fraction": 0.8463640322673707
+      },
+      "unavailable_reason": null,
+      "wasserstein_distance": {
+        "status": "available",
+        "unavailable_reason": null,
+        "unit_note": "Expressed in the original feature's units; do not aggregate across incompatible features.",
+        "value": 0.15389981249999998
+      }
+    },
+    {
+      "column": "home_age_years",
+      "column_id": "str:home_age_years",
+      "degenerate_zero_iqr": {
+        "current": false,
+        "original": false
+      },
+      "finite_counts": {
+        "current": 250,
+        "original": 256
+      },
+      "histogram": {
+        "bin_reduction_note": null,
+        "effective_bin_count": 20,
+        "is_constant": false,
+        "normalized": true,
+        "requested_bin_count": 20,
+        "status": "available",
+        "unavailable_reason": null
+      },
+      "infinite_counts": {
+        "current": 0,
+        "original": 0
+      },
+      "iqr": {
+        "current": 36.0,
+        "delta": 0.0,
+        "original": 36.0
+      },
+      "ks_distance": {
+        "status": "available",
+        "unavailable_reason": null,
+        "value": 0.00796875
+      },
+      "max": {
+        "current": 74.0,
+        "delta": 0.0,
+        "original": 74.0
+      },
+      "mean": {
+        "current": 36.996,
+        "delta": 0.1835,
+        "original": 36.8125
+      },
+      "median": {
+        "current": 37.0,
+        "delta": 1.0,
+        "original": 36.0
+      },
+      "min": {
+        "current": 1.0,
+        "delta": 0.0,
+        "original": 1.0
+      },
+      "missing_counts": {
+        "current": 0,
+        "original": 0
+      },
+      "notes": [],
+      "numerical_overflow": {
+        "current": false,
+        "original": false
+      },
+      "outliers": {
+        "combined": {
+          "current": 0,
+          "original": 0
+        },
+        "iqr": {
+          "current": 0,
+          "original": 0
+        },
+        "zscore": {
+          "current": 0,
+          "original": 0
+        }
+      },
+      "skewness": {
+        "current": 0.02510004795450638,
+        "delta": -0.018947930409436157,
+        "original": 0.04404797836394254
+      },
+      "status": "comparable",
+      "std": {
+        "current": 21.565348153087054,
+        "delta": 0.1430764367121533,
+        "original": 21.4222717163749,
+        "reduction_fraction": -0.006678863876177407
+      },
+      "unavailable_reason": null,
+      "wasserstein_distance": {
+        "status": "available",
+        "unavailable_reason": null,
+        "unit_note": "Expressed in the original feature's units; do not aggregate across incompatible features.",
+        "value": 0.2915624999999999
+      }
+    },
+    {
+      "column": "transit_score",
+      "column_id": "str:transit_score",
+      "degenerate_zero_iqr": {
+        "current": false,
+        "original": false
+      },
+      "finite_counts": {
+        "current": 250,
+        "original": 252
+      },
+      "histogram": {
+        "bin_reduction_note": null,
+        "effective_bin_count": 20,
+        "is_constant": false,
+        "normalized": true,
+        "requested_bin_count": 20,
+        "status": "available",
+        "unavailable_reason": null
+      },
+      "infinite_counts": {
+        "current": 0,
+        "original": 0
+      },
+      "iqr": {
+        "current": 20.674999999999997,
+        "delta": -0.7999999999999972,
+        "original": 21.474999999999994
+      },
+      "ks_distance": {
+        "status": "available",
+        "unavailable_reason": null,
+        "value": 0.014476190476190476
+      },
+      "max": {
+        "current": 98.0,
+        "delta": 0.0,
+        "original": 98.0
+      },
+      "mean": {
+        "current": 62.57765,
+        "delta": 0.3875706349206349,
+        "original": 62.19007936507936
+      },
+      "median": {
+        "current": 63.349999999999994,
+        "delta": 0.14999999999999503,
+        "original": 63.2
+      },
+      "min": {
+        "current": 21.337500000000006,
+        "delta": 9.337500000000006,
+        "original": 12.0
+      },
+      "missing_counts": {
+        "current": 0,
+        "original": 4
+      },
+      "notes": [],
+      "numerical_overflow": {
+        "current": false,
+        "original": false
+      },
+      "outliers": {
+        "combined": {
+          "current": 0,
+          "original": 3
+        },
+        "iqr": {
+          "current": 0,
+          "original": 3
+        },
+        "zscore": {
+          "current": 0,
+          "original": 0
+        }
+      },
+      "skewness": {
+        "current": -0.21739746845675506,
+        "delta": 0.09143642843220878,
+        "original": -0.30883389688896384
+      },
+      "status": "comparable",
+      "std": {
+        "current": 16.343327837736933,
+        "delta": -0.5842287521915104,
+        "original": 16.927556589928443,
+        "reduction_fraction": 0.034513472106134604
+      },
+      "unavailable_reason": null,
+      "wasserstein_distance": {
+        "status": "available",
+        "unavailable_reason": null,
+        "unit_note": "Expressed in the original feature's units; do not aggregate across incompatible features.",
+        "value": 0.548995238095238
+      }
+    },
+    {
+      "column": "sale_price",
+      "column_id": "str:sale_price",
+      "degenerate_zero_iqr": {
+        "current": false,
+        "original": false
+      },
+      "finite_counts": {
+        "current": 250,
+        "original": 256
+      },
+      "histogram": {
+        "bin_reduction_note": null,
+        "effective_bin_count": 20,
+        "is_constant": false,
+        "normalized": true,
+        "requested_bin_count": 20,
+        "status": "available",
+        "unavailable_reason": null
+      },
+      "infinite_counts": {
+        "current": 0,
+        "original": 0
+      },
+      "iqr": {
+        "current": 186075.0,
+        "delta": -3500.0,
+        "original": 189575.0
+      },
+      "ks_distance": {
+        "status": "available",
+        "unavailable_reason": null,
+        "value": 0.01953125
+      },
+      "max": {
+        "current": 999737.5,
+        "delta": -1480262.5,
+        "original": 2480000.0
+      },
+      "mean": {
+        "current": 625554.75,
+        "delta": -14118.6875,
+        "original": 639673.4375
+      },
+      "median": {
+        "current": 612950.0,
+        "delta": 0.0,
+        "original": 612950.0
+      },
+      "min": {
+        "current": 275200.0,
+        "delta": 0.0,
+        "original": 275200.0
+      },
+      "missing_counts": {
+        "current": 0,
+        "original": 0
+      },
+      "notes": [],
+      "numerical_overflow": {
+        "current": false,
+        "original": false
+      },
+      "outliers": {
+        "combined": {
+          "current": 0,
+          "original": 4
+        },
+        "iqr": {
+          "current": 0,
+          "original": 4
+        },
+        "zscore": {
+          "current": 0,
+          "original": 3
+        }
+      },
+      "skewness": {
+        "current": 0.38261194198187665,
+        "delta": -4.1239342272485615,
+        "original": 4.506546169230438
+      },
+      "status": "comparable",
+      "std": {
+        "current": 141174.947614292,
+        "delta": -75815.11811453346,
+        "original": 216990.06572882546,
+        "reduction_fraction": 0.34939441978546765
+      },
+      "unavailable_reason": null,
+      "wasserstein_distance": {
+        "status": "available",
+        "unavailable_reason": null,
+        "unit_note": "Expressed in the original feature's units; do not aggregate across incompatible features.",
+        "value": 14929.516406250003
+      }
+    }
+  ],
+  "privacy_and_scope": {
+    "category_labels_included": false,
+    "deterministic_payload": true,
+    "fitted_parameters_included": false,
+    "privacy_notice": "This local report contains dataset fingerprints, column names, aggregate statistics, and transformation metadata. It omits raw dataset rows, detailed category labels, and fitted parameter values by default. Column names, aggregate summaries, and metadata can still carry sensitive information; this report is NOT guaranteed anonymous or privacy-preserving.",
+    "raw_rows_included": false
+  },
+  "quality_metrics": {
+    "cells": {
+      "current": 2000,
+      "delta": -48,
+      "original": 2048
+    },
+    "columns": {
+      "current": 8,
+      "delta": 0,
+      "original": 8,
+      "roles": {
+        "boolean": {
+          "current": 0,
+          "original": 0
+        },
+        "categorical": {
+          "current": 1,
+          "original": 1
+        },
+        "numeric": {
+          "current": 7,
+          "original": 7
+        },
+        "other_or_unsupported": {
+          "current": 0,
+          "original": 0
+        }
+      }
+    },
+    "duplicate_rows": {
+      "current": 0,
+      "current_pct": 0.0,
+      "delta": -6,
+      "original": 6,
+      "original_pct": 2.34375,
+      "pct_point_delta": -2.34375
+    },
+    "infinite_values": {
+      "current": 0,
+      "delta": 0,
+      "original": 0
+    },
+    "missing_cells": {
+      "current": 0,
+      "current_pct": 0.0,
+      "delta": -13,
+      "original": 13,
+      "original_pct": 0.634765625,
+      "pct_point_delta": -0.634765625
+    },
+    "rows": {
+      "current": 250,
+      "delta": -6,
+      "original": 256,
+      "removed_fraction": 0.0234375,
+      "retention_rate": 0.9765625
+    },
+    "rows_with_missing": {
+      "current": 0,
+      "current_pct": 0.0,
+      "delta": -13,
+      "original": 13,
+      "original_pct": 5.078125,
+      "pct_point_delta": -5.078125
+    }
+  },
+  "report_schema_version": 1,
+  "schema_differences": {
+    "added_column_ids": [],
+    "added_columns": [],
+    "categorical_metadata_changed_columns": [],
+    "column_details": [
+      {
+        "categorical_metadata_changed": false,
+        "categorical_metadata_note": null,
+        "column": "property_id",
+        "column_id": "str:property_id",
+        "column_type": "str",
+        "current_dtype": "int64",
+        "current_position": 0,
+        "current_role": "numeric",
+        "dtype_changed": false,
+        "original_dtype": "int64",
+        "original_position": 0,
+        "original_role": "numeric",
+        "reordered": false,
+        "role_changed": false,
+        "status": "shared"
+      },
+      {
+        "categorical_metadata_changed": false,
+        "categorical_metadata_note": null,
+        "column": "sqft_living",
+        "column_id": "str:sqft_living",
+        "column_type": "str",
+        "current_dtype": "float64",
+        "current_position": 1,
+        "current_role": "numeric",
+        "dtype_changed": false,
+        "original_dtype": "float64",
+        "original_position": 1,
+        "original_role": "numeric",
+        "reordered": false,
+        "role_changed": false,
+        "status": "shared"
+      },
+      {
+        "categorical_metadata_changed": false,
+        "categorical_metadata_note": null,
+        "column": "bedrooms",
+        "column_id": "str:bedrooms",
+        "column_type": "str",
+        "current_dtype": "float64",
+        "current_position": 2,
+        "current_role": "numeric",
+        "dtype_changed": false,
+        "original_dtype": "float64",
+        "original_position": 2,
+        "original_role": "numeric",
+        "reordered": false,
+        "role_changed": false,
+        "status": "shared"
+      },
+      {
+        "categorical_metadata_changed": false,
+        "categorical_metadata_note": null,
+        "column": "lot_acres",
+        "column_id": "str:lot_acres",
+        "column_type": "str",
+        "current_dtype": "float64",
+        "current_position": 3,
+        "current_role": "numeric",
+        "dtype_changed": false,
+        "original_dtype": "float64",
+        "original_position": 3,
+        "original_role": "numeric",
+        "reordered": false,
+        "role_changed": false,
+        "status": "shared"
+      },
+      {
+        "categorical_metadata_changed": false,
+        "categorical_metadata_note": null,
+        "column": "home_age_years",
+        "column_id": "str:home_age_years",
+        "column_type": "str",
+        "current_dtype": "float64",
+        "current_position": 4,
+        "current_role": "numeric",
+        "dtype_changed": false,
+        "original_dtype": "float64",
+        "original_position": 4,
+        "original_role": "numeric",
+        "reordered": false,
+        "role_changed": false,
+        "status": "shared"
+      },
+      {
+        "categorical_metadata_changed": false,
+        "categorical_metadata_note": null,
+        "column": "transit_score",
+        "column_id": "str:transit_score",
+        "column_type": "str",
+        "current_dtype": "float64",
+        "current_position": 5,
+        "current_role": "numeric",
+        "dtype_changed": false,
+        "original_dtype": "float64",
+        "original_position": 5,
+        "original_role": "numeric",
+        "reordered": false,
+        "role_changed": false,
+        "status": "shared"
+      },
+      {
+        "categorical_metadata_changed": false,
+        "categorical_metadata_note": null,
+        "column": "district",
+        "column_id": "str:district",
+        "column_type": "str",
+        "current_dtype": "object",
+        "current_position": 6,
+        "current_role": "categorical",
+        "dtype_changed": false,
+        "original_dtype": "object",
+        "original_position": 6,
+        "original_role": "categorical",
+        "reordered": false,
+        "role_changed": false,
+        "status": "shared"
+      },
+      {
+        "categorical_metadata_changed": false,
+        "categorical_metadata_note": null,
+        "column": "sale_price",
+        "column_id": "str:sale_price",
+        "column_type": "str",
+        "current_dtype": "float64",
+        "current_position": 7,
+        "current_role": "numeric",
+        "dtype_changed": false,
+        "original_dtype": "float64",
+        "original_position": 7,
+        "original_role": "numeric",
+        "reordered": false,
+        "role_changed": false,
+        "status": "shared"
+      }
+    ],
+    "dtype_changed_columns": [],
+    "removed_column_ids": [],
+    "removed_columns": [],
+    "reordered_columns": [],
+    "role_changed_columns": [],
+    "shared_column_ids": [
+      "str:property_id",
+      "str:sqft_living",
+      "str:bedrooms",
+      "str:lot_acres",
+      "str:home_age_years",
+      "str:transit_score",
+      "str:district",
+      "str:sale_price"
+    ],
+    "shared_columns": [
+      "property_id",
+      "sqft_living",
+      "bedrooms",
+      "lot_acres",
+      "home_age_years",
+      "transit_score",
+      "district",
+      "sale_price"
+    ]
+  },
+  "status": "ok",
+  "transformation_impact": {
+    "active_step_count": 1,
+    "cumulative_modification_events": 44,
+    "fitted_parameters_included": false,
+    "provenance_note": "Verified contiguous SHA-256 fingerprint chain and shape/count invariants across 1 active step(s); step metadata relies on trusted TransformationSession records and is not cryptographically signed by an author.",
+    "provenance_status": "verified",
+    "steps": [
+      {
+        "affected_columns": [
+          "sqft_living",
+          "lot_acres",
+          "transit_score",
+          "district",
+          "sale_price"
+        ],
+        "allow_target_modification": false,
+        "designated_target": null,
+        "distinct_changed_retained_cells": 44,
+        "dtype_only_changed_columns": [],
+        "effective_protected_columns": [],
+        "input_rows": 256,
+        "operation_id": "op_0001",
+        "operation_type": "apply_recommended_fixes",
+        "output_rows": 250,
+        "protection_scope": "mixed",
+        "removed_rows": 6,
+        "step_index": 1,
+        "summary": "Recommended fixes: 44 distinct retained cell(s) changed (44 modification event(s)), removed 6 duplicate row(s), replaced 0 ±inf value(s), imputed 13 missing cell(s), capped 31 IQR outlier(s)",
+        "total_modification_events": 44,
+        "warnings": []
+      }
+    ],
+    "sum_per_step_distinct_cells": 44,
+    "target_override_steps": [],
+    "total_removed_rows": 6,
+    "workflow_unique_cells_note": "Single-step workflow; step distinct retained changed cells equals workflow-wide unique changed cells.",
+    "workflow_unique_changed_cells": 44
+  },
+  "unsupported_reason": null
+}

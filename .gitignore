@@ -1,0 +1,20 @@
+# Generated artefacts (also excluded by tools/content_tree.py)
+.venv/
+venv/
+__pycache__/
+*.py[co]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+*.egg-info/
+/build/
+/dist/
+.coverage
+.DS_Store
+Thumbs.db
+# Local verification output and exported reports (never part of the source release)
+/verification-output/
+zeroapi_*_report.json
+zeroapi_*_report.md
+offline-guard.jsonl

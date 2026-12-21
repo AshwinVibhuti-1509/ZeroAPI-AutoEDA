@@ -1,0 +1,78 @@
+{
+  "recipe_schema_version": 2,
+  "engine_version": "0.3.4-dev",
+  "privacy_notice": "Local JSON export only. Raw dataset rows are excluded, but column names, designated target names, warnings, and fitted parameters (such as fill values or IQR fences) may still reflect sensitive dataset characteristics. SHA-256 recipe hashes verify content integrity and deterministic replay only—not recipe authorship.",
+  "source_dataset": {
+    "fingerprint_algorithm": "sha256",
+    "fingerprint_schema_version": 3,
+    "fingerprint": "ee155f65559fb9facc758af7e19cb6197912d0b827d44ad569c2e117615afbec",
+    "shape": [4, 3],
+    "columns": ["item_id", "quantity", "unit_price"],
+    "source_kind": "in_memory"
+  },
+  "operations": [
+    {
+      "operation_schema_version": 2,
+      "operation_type": "drop_duplicates",
+      "parameters": {
+        "subset": null,
+        "allow_conflicting_protected_values": false
+      },
+      "selected_columns": ["item_id", "quantity", "unit_price"],
+      "affected_columns": [],
+      "effective_protected_columns": ["item_id", "unit_price"],
+      "designated_target": "unit_price",
+      "allow_target_modification": false,
+      "protection_scope": "row_removal",
+      "input_fingerprint": "ee155f65559fb9facc758af7e19cb6197912d0b827d44ad569c2e117615afbec",
+      "output_fingerprint": "3788ce44d479e29b223907b40d5900a51a3f20070edb25213bb7962b576e10d6",
+      "expected_input_shape": [4, 3],
+      "expected_output_shape": [3, 3],
+      "changed_cells": 0,
+      "total_modification_events": 0,
+      "removed_rows": 1,
+      "dtype_only_changed_columns": [],
+      "warnings": [
+        "Row-removal operation (full-row deduplication): protected columns do not prevent dropping exact full-row duplicates."
+      ],
+      "fitted_parameters": {
+        "deduplication_mode": "full_row",
+        "removed_duplicate_rows": 1
+      }
+    },
+    {
+      "operation_schema_version": 2,
+      "operation_type": "impute_missing_values",
+      "parameters": {
+        "numeric_strategy": "median",
+        "mixed_type_policy": "reject"
+      },
+      "selected_columns": ["quantity"],
+      "affected_columns": ["quantity"],
+      "effective_protected_columns": ["item_id", "unit_price"],
+      "designated_target": "unit_price",
+      "allow_target_modification": false,
+      "protection_scope": "column_values",
+      "input_fingerprint": "3788ce44d479e29b223907b40d5900a51a3f20070edb25213bb7962b576e10d6",
+      "output_fingerprint": "e9dceb9821bdcc35af533e50f44b5e41eecf722f4129db1936ac46e45fd3ece6",
+      "expected_input_shape": [3, 3],
+      "expected_output_shape": [3, 3],
+      "changed_cells": 1,
+      "total_modification_events": 1,
+      "removed_rows": 0,
+      "dtype_only_changed_columns": [],
+      "warnings": [],
+      "fitted_parameters": {
+        "per_column_fills": {
+          "quantity": {
+            "filled_cells": 1,
+            "fill_value": 15.0,
+            "output_dtype": "float64"
+          }
+        }
+      }
+    }
+  ],
+  "expected_final_fingerprint": "e9dceb9821bdcc35af533e50f44b5e41eecf722f4129db1936ac46e45fd3ece6",
+  "expected_final_shape": [3, 3]
+}

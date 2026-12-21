@@ -195,5 +195,3 @@ verify.ps1 / verify.sh     verification wrappers
 * Benchmarks are synthetic, from one machine (`docs/EDA-M05-BENCHMARKS.md`).
 * No software licence has been assigned. The owner has not authorised one, so no rights are
   granted beyond what the owner states.
-#   Z e r o A P I - A u t o E D A  
- 

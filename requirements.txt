@@ -1,0 +1,12 @@
+# ZeroAPI AutoEDA — 100% Local Statistical & ML Dependencies (version ranges).
+# Zero external LLM SDKs, zero cloud inference clients.
+# Reproducible, hash-pinned installs (EDA-027): requirements/runtime.lock.txt and requirements/dev.lock.txt
+#   python -m pip install --require-hashes -r requirements/dev.lock.txt
+streamlit>=1.39.0,<2.0.0
+pandas>=2.2.2,<3.0.0
+numpy>=1.26.4,<3.0.0
+scipy>=1.13.1,<2.0.0
+plotly>=5.24.0,<6.0.0
+scikit-learn>=1.5.2,<2.0.0
+openpyxl>=3.1.5,<4.0.0
+pytest>=8.3.0,<9.0.0

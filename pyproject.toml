@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zeroapi-autoeda"
+version = "1.0.0rc1"
+description = "100% local statistical Exploratory Data Analysis, protected data health auditing, interactive Plotly visual studio, and leakage-safe Scikit-Learn baseline modeling."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "streamlit>=1.39.0,<2.0.0",
+    "pandas>=2.2.2,<3.0.0",
+    "numpy>=1.26.4,<3.0.0",
+    "scipy>=1.13.1,<2.0.0",
+    "plotly>=5.24.0,<6.0.0",
+    "scikit-learn>=1.5.2,<2.0.0",
+    "openpyxl>=3.1.5,<4.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0,<9.0.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-v"

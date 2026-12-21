@@ -1,0 +1,55 @@
+# EDA-M01-R3 Cumulative Defect Resolution Matrix (`v0.2.3`)
+
+> **Historical Evidence Notice (`v0.2.5`)**: Retained as historical `v0.2.3` audit evidence. For the single authoritative cumulative defect ledger (`EDA-001` through `EDA-049`) with complete historical severities and deferred milestone assignments, see **`docs/DEFECT-REGISTER.md`**.
+
+This matrix preserves **all historical external defect IDs (`EDA-001` through `EDA-042`) and their original severity classifications** without renumbering, and appends the three new defects identified by independent audit `EDA-AUD-003` (`EDA-043`, `EDA-044`, `EDA-045`) plus the `EDA-011` float64 boundary closure.
+
+> **Verification Status Legend**
+> - **Independently Verified (`EDA-AUD-003`)**: Verified by external auditor execution of `v0.2.2` (SHA-256 `96f437fcdf9a921857edc4440e7063f883be82c8f8b4629ca221fac6e5c3a4b5`, 63/64 tests passed, 5/5 compliance passed, 3/3 sample datasets trained with 0 exact predictor overlap) and preserved in `v0.2.3`.
+> - **Executed (Stdlib)**: Directly executed and passed in container Python 3.11.2 (`py_compile`, `tests/test_zero_api_compliance.py`, AST symbol audit, and extracted pure-Python algorithmic checks).
+> - **Implemented — Pending Independent Local `pytest`**: Implemented and verified via syntax, AST audit, and extracted pure-Python algorithmic checks; full Pandas/NumPy/SciPy/Scikit-Learn `pytest` execution requires an environment with `requirements.txt` installed.
+> - **Deferred**: Explicitly deferred to a subsequent roadmap milestone (`EDA-M02`+).
+
+## Part 1 — Targeted Acceptance Closure Defects Addressed in `EDA-M01-R3` (`v0.2.3`)
+
+| Defect ID | Severity | Affected Files | Root Cause in `v0.2.2` | Corrective Resolution in `v0.2.3` | Targeted Regression Test(s) | Verification Status |
+| :--- | :---: | :--- | :--- | :--- | :--- | :--- |
+| **EDA-043** *(related: EDA-039, EDA-021)* | P0 | `src/transformers.py`, `src/stats_core.py`, `tests/test_ml_sandbox.py` | `RareCategoryGrouper` passed raw `str` values through unchanged while typing non-strings, causing both an assertion mismatch (`"__OTHER__"` vs `"str:__OTHER__"`) and a genuine standalone mixed-type collision (`[1, "int:1", True, "bool:True"] -> ["int:1", "int:1", "bool:True", "bool:True"]`). | Added explicit `input_mode: Literal["raw", "encoded"] = "raw"` contract (zero content-based prefix guessing): `"raw"` unconditionally encodes every non-null value via `encode_typed_category_token()`; `"encoded"` accepts only pre-encoded string tokens from `SafeTypeNormalizer(always_typed=True)` and rejects raw non-string objects, preventing double encoding inside `LeakageSafePreprocessor`. Upgraded `_select_collision_free_sentinel()` to select disjoint `rare:` sentinels via `TYPED_CATEGORY_PREFIXES`. | `tests/test_ml_sandbox.py::test_rare_category_grouper_avoids_literal_other_sentinel_collision`, `test_eda_043_rare_category_grouper_mixed_type_contract_and_no_double_encoding` | Implemented — Pending Independent Local `pytest` (Pure-Python encoding & sentinel checks executed in Python 3.11.2) |
+| **EDA-011** *(float64 boundary closure)* | P0 | `src/stats_core.py`, `src/health_report.py`, `tests/test_health_report.py` | Values `<= 2^53` passed `check_integer_float64_precision()`, allowing `[2^53 - 1, 2^53, pd.NA]` (exact median `9007199254740991.5`) to silently round to integer `9007199254740992.0` during float64 promotion. | Added `convert_exact_fraction_to_float64_checked()` (`MAX_FRACTIONAL_IMPUTATION_ABS_ERROR = Fraction(1, 10**6)`): rejects any non-integer rational fill (`denominator != 1`) that overflows, collapses to an integer in float64 (`float_val.is_integer()`), or incurs exact rounding error `|Fraction(float_val) - fill_frac| > 1e-6`, while preserving exact integral fills and ordinary fractions (`1.5`, `4/3`). | `tests/test_health_report.py::test_eda_011_fractional_imputation_float64_boundary_and_ordinary_fractions`, `test_nullable_int64_fractional_imputation_and_precision_guard` | Implemented — Pending Independent Local `pytest` (Exact `Fraction` boundary checks executed in Python 3.11.2) |
+| **EDA-044** *(related: EDA-040)* | P1 | `src/stats_core.py`, `src/health_report.py`, `src/visual_studio.py`, `tests/test_health_report.py`, `tests/test_visual_studio.py` | Scale-first division (`u = x / max(|x|)`) before centering caused catastrophic cancellation on clustered large values (`[1e16, 1e16+2, 1e16+4]` gave `std ≈ 2.097`, `skew ≈ -0.606`; `Int64([2^53-1, 2^53])` gave `std = 1.0`). | Added centralized shift-first `shift_and_scale_centered_1d()` (shifts by exact observed median element `anchor = sorted[n//2]` first, centers `d - mean(d)`, scales by `max(|centered|)`, falling back to `u = x / max(|x|)` only when `x - anchor` overflows float64). Wired consistently across `compute_numeric_summary()`, `compute_iqr_fences()`, `remove_outliers_zscore()`, pairwise Pearson correlation, and scatter OLS. | `tests/test_health_report.py::test_eda_044_clustered_large_values_analytical_accuracy_and_invariance`, `test_extreme_magnitude_overflow_handling_never_returns_inf`; `tests/test_visual_studio.py::test_eda_044_pearson_and_scatter_ols_accuracy_on_clustered_large_values` | Implemented — Pending Independent Local `pytest` (Exact analytical shift-first checks executed in Python 3.11.2) |
+| **EDA-045** *(related: EDA-038)* | P1 | `src/ml_sandbox.py`, `app.py`, `tests/test_ml_sandbox.py` | Unique-predictor fast paths bypassed `max_split_deviation` checks and emitted no warning when integer discretization caused large deviation (e.g., `n=6, test_size=0.20, max_split_deviation=0.01 -> 33.33%`, deviation `13.33%`). | Added `_select_optimal_integer_test_count()` and shared post-split gate `_validate_split_invariants()` enforced unconditionally across unique-row, grouped, and deduplicated paths (classification & regression) before fitting. Never silently relaxes `max_split_deviation`; returns `optimal_integer_n_test`, `unavoidable_integer_deviation`, and `group_induced_deviation`, and warns for meaningful unavoidable (`>= 1%`) or group-induced deviations. | `tests/test_ml_sandbox.py::test_eda_045_split_deviation_enforced_consistently_across_all_paths`, `test_grouped_split_deviation_rejects_infeasible_audit_repro_and_reports_metadata` | Implemented — Pending Independent Local `pytest` (Pure-Python optimal count & invariant checks executed in Python 3.11.2) |
+
+## Part 2 — Preserved Historical Defects (`EDA-001` through `EDA-042`, Unaltered Severities)
+
+| Defect ID | Original Severity | Summary | Verification Status |
+| :--- | :---: | :--- | :--- |
+| **EDA-001** | P0 | Validated ML isolated strictly to immutable `df_original` | Independently Verified (`EDA-AUD-003`) & Executed (Stdlib) |
+| **EDA-002** | P1 | Enforced automatic designated-target protection unless explicit override | Independently Verified (`EDA-AUD-003`) & Executed (Stdlib) |
+| **EDA-003** | P0 | Zero exact predictor-row overlap via duplicate-aware partitioning | Independently Verified (`EDA-AUD-003`, 0 overlap on all 3 sample datasets) |
+| **EDA-004** | P0 | Rare-class coverage, no silent non-stratified fallback, global label scope, per-class support | Independently Verified (`EDA-AUD-003`) |
+| **EDA-008** | P1 | Degenerate zero-IQR detection without collapsing valid rare values | Independently Verified (`EDA-AUD-003`) |
+| **EDA-009** | P1 | Centralized undefined-statistic semantics (`None` / `"N/A"`) | Independently Verified (`EDA-AUD-003`) |
+| **EDA-011** | P0 | Exact integer precision contract (`±2^53` pre-conversion check, `Fraction` exact imputation) + R3 float64 boundary check | R2 cases Independently Verified (`EDA-AUD-003`); R3 boundary Implemented — Pending Independent Local `pytest` |
+| **EDA-012** | P1 | Collision-free column header deduplication | Independently Verified (`EDA-AUD-003`) |
+| **EDA-014** | P1 | Safe rejection/train-only dropping of invalid, constant, and all-missing predictors | Independently Verified (`EDA-AUD-003`) |
+| **EDA-015** | P1 | Loopback `127.0.0.1` binding & telemetry disabled (`gatherUsageStats = false`) | Independently Verified (`EDA-AUD-003`) & Executed (Stdlib) |
+| **EDA-017** | P2 | Separate tracking of general skewness vs `log1p` eligibility | Independently Verified (`EDA-AUD-003`) |
+| **EDA-018** | P1 | Correlation `min_pairs` guard and `"Valid Pairs (n)"` reporting | Independently Verified (`EDA-AUD-003`) |
+| **EDA-020** | P1 | Removal of unsupported legacy `.xls` format | Independently Verified (`EDA-AUD-003`) & Executed (Stdlib) |
+| **EDA-021** | P1 | Mixed-type categorical preservation without silent coercion (completed with R3 `EDA-043`) | Pipeline Independently Verified (`EDA-AUD-003`); Standalone contract closed in R3 |
+| **EDA-026** | P1 | Dynamic collision-free sentinel for literal `"__OTHER__"` | Independently Verified (`EDA-AUD-003`); aligned with R3 `rare:` namespace |
+| **EDA-029** | P1 | Exploratory OLS self-regression guard, `n_valid`, and assumption disclaimer | Independently Verified (`EDA-AUD-003`) |
+| **EDA-030** | P2 | Exact row-level set union (`IQR \| Z-score`) for combined outliers | Independently Verified (`EDA-AUD-003`) |
+| **EDA-031** | P0 | Constant-decimal holdout $R^2$ guard (`[0.1, 0.1, 0.1]` -> `None`, not `-2.79e35`) | Independently Verified (`EDA-AUD-003`) |
+| **EDA-032** | P1 | Dtype-safe row equivalence across Pandas nullable `Int64`/`Float64`/`boolean` | Independently Verified (`EDA-AUD-003`) |
+| **EDA-033** | P1 | Mixed-type and whitespace classification target label collision rejection | Independently Verified (`EDA-AUD-003`) |
+| **EDA-034** | P2 | Duplicate selected feature rejection | Independently Verified (`EDA-AUD-003`) |
+| **EDA-035** | P1 | Strict positive-finite threshold and hyperparameter validation | Independently Verified (`EDA-AUD-003`) |
+| **EDA-036** | P1 | Pre-fit target existence validation and early `max_encoded_features` ceiling | Independently Verified (`EDA-AUD-003`) |
+| **EDA-037** | P0 | Deterministic analytical negative-$R^2$ regression test fixture | Independently Verified (`EDA-AUD-003`) |
+| **EDA-038** | P0 | Grouped split deviation bounds (`max_split_deviation`) + R3 unified enforcement (`EDA-045`) | Grouped path Independently Verified (`EDA-AUD-003`); unified all-path enforcement in R3 |
+| **EDA-039** | P1 | Mixed-type cardinality, imputation policy, and typed tokens (completed with R3 `EDA-043`) | Independently Verified (`EDA-AUD-003`); standalone grouper contract closed in R3 |
+| **EDA-040** | P1 | Extreme-magnitude overflow protection (`±1e308`) preserved under R3 shift-first arithmetic (`EDA-044`) | Independently Verified (`EDA-AUD-003`); shift-first accuracy upgraded in R3 |
+| **EDA-041** | P1 | Conflicting target rejection under `duplicate_policy="deduplicate"` | Independently Verified (`EDA-AUD-003`) |
+| **EDA-042** | P2 | Historical defect ID traceability and `vite.config.ts` dev-only annotation | Independently Verified (`EDA-AUD-003`) & Executed (Stdlib) |
+| **EDA-M02+** | — | Reproducible cleaning pipeline export/replay, dataset comparison, cross-validation | **Deferred** (out of scope for EDA-M01-R3) |
