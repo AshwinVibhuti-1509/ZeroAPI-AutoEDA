@@ -1,11 +1,62 @@
-# ZeroAPI AutoEDA
+# ZeroAPI AutoEDA Studio — The Data Observatory
 
-**Local exploratory data analysis, data-health auditing, reproducible cleaning, dataset comparison
-and leakage-safe baseline modelling. No external APIs, no language models, no telemetry, bound to
-`127.0.0.1`.**
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/editorial/hero-still.png">
+  <img src="docs/editorial/hero.gif" width="100%" alt="Conceptual data audit: six fictional rows with one missing value and one duplicate, followed by a five-row table, recipe provenance, and development versus holdout partitions.">
+</picture>
 
-Version **`1.0.0-rc.1`**: private release candidate (EDA-M05), pending independent release
-acceptance. Not a final `1.0.0` release.
+**Inspect. Transform. Evaluate.**
+
+[Hosted demo](https://zeroapi-autoeda.onrender.com/) · [Studio guide](docs/STUDIO-GUIDE.md) · [Install locally](#installation-hash-pinned-recommended) · [Workspaces](#what-it-does) · [Verification](#verification) · [Architecture](docs/EDA-M05-ARCHITECTURE.md) · [Static illustration](docs/editorial/hero-still.png)
+
+*Original conceptual illustration using fictional data, not an application recording, real dataset or benchmark. See [asset provenance](docs/editorial/PROVENANCE.md).*
+
+**Exploratory data analysis, data-health auditing, reproducible cleaning, dataset comparison and leakage-safe baseline modelling. No external analytical APIs or language models. Local workstation mode uses loopback; hosted demo mode uses synthetic data.**
+
+**AutoEDA Studio 2.0 RC1 — Amethyst Edition** · Application engine `1.0.0-rc.1` · Transformation engine `0.3.4-dev`.
+
+The Studio presentation is now merged into `main`. The underlying release remains a candidate; no final release or independent acceptance is claimed.
+
+![Existing Studio 2.0 data health screenshot in Obsidian Dark](docs/studio-screenshots/01_data_health_dark_1920.png)
+
+*Existing Studio release screenshot; not a newly captured or verified hosted session.*
+
+| Local workstation | Hosted demo |
+|---|---|
+| CSV, XLSX and recipe JSON uploads enabled | Synthetic datasets only; data and recipe uploads disabled |
+| Python process bound to loopback by local launchers | Computation runs on the remote hosting server, not the visitor's device |
+| Default modelling budget 2048 MiB | Default modelling budget 512 MiB if not overridden |
+
+See the [runtime and deployment guide](docs/STUDIO-GUIDE.md). The hosted URL is configured in GitHub; deployment parity and availability are not independently certified.
+
+| Visual Studio | Evaluation Laboratory |
+|---|---|
+| ![Existing heatmap workspace screenshot](docs/studio-screenshots/04_visual_studio_heatmap_dark.png) | ![Existing regression evaluation screenshot](docs/studio-screenshots/06_eval_lab_regression_dark.png) |
+
+[Light theme](docs/studio-screenshots/07_eval_lab_light_1920.png) · [Mobile layout](docs/studio-screenshots/10_mobile_390x844.png)
+
+## From a dataset to a reproducible investigation
+
+Rather than treating cleaning as a black box, ZeroAPI AutoEDA separates diagnosis, transformations and evaluation. Inspect missingness and duplicate groups, apply explicit cleaning operations, retain the provenance of the resulting dataset, then evaluate baseline models using controlled partitions.
+
+```mermaid
+flowchart LR
+    A[CSV or XLSX] --> B[Health audit]
+    B --> C[Transformation history]
+    C --> D[Comparison and recipe replay]
+    C --> E[Duplicate-aware evaluation plan]
+    E --> F[Development cross-validation]
+    E --> G[Reserved holdout]
+```
+
+| Inspect | Reproduce | Evaluate |
+|---|---|---|
+| Profile missingness, duplicates and distributions | Explicit operations, undo/redo and fingerprint-verified recipe replay | Baseline models, duplicate-aware splits, cross-validation and recorded holdout consultations |
+
+## Recorded engineering evidence
+
+The [EDA-M05 verification report](docs/EDA-M05-TEST-RESULTS.md) records 316 passing tests, one intentional skip, seven compliance checks and 244 bit-identical scientific reference checks on Windows. These are historical developer results, not tests rerun for the editorial revision. The [Studio 2.0 release report](docs/STUDIO-2.0-RELEASE-REPORT.md) additionally records 322 passed, one skipped, seven compliance checks and 244 exact scientific reference checks on Windows. These are recorded results, not fresh tests of the merge or editorial revision. A [hosted workflow at the original public baseline](https://github.com/AshwinVibhuti-1509/ZeroAPI-AutoEDA/actions/runs/50862770274) failed; its jobs list was empty when inspected. The cause is not established. See [workflow history](https://github.com/AshwinVibhuti-1509/ZeroAPI-AutoEDA/actions) for current results. No hosted PASS is claimed.
+
 
 ---
 
@@ -20,9 +71,7 @@ acceptance. Not a final `1.0.0` release.
 | Baseline ML Sandbox | Leakage-safe single-split scikit-learn baselines with duplicate-aware partitioning |
 | Model Evaluation Laboratory | Duplicate-aware cross-validation, fair dummy baselines, a reserved holdout with consultation accounting, and experiment reports |
 
-All computation runs in local memory with Streamlit, pandas, NumPy, SciPy, Plotly and
-scikit-learn. Supported inputs: `.csv` and `.xlsx` (up to 200 MB per upload) and built-in synthetic
-samples.
+Computation runs in the Python process using Streamlit, pandas, NumPy, SciPy, Plotly and scikit-learn. Local mode supports CSV and XLSX uploads (up to 200 MB) and synthetic samples; hosted demo mode supports synthetic samples only.
 
 ## Requirements
 
@@ -69,7 +118,7 @@ The launchers check the virtual environment and dependencies, then start
 Before any model is trained, the application projects the peak memory of encoding and fitting.
 The projection uses row count, encoded width, data types, whether the encoding will be dense or
 sparse, and estimator overhead. A job whose projection exceeds the budget is refused with an
-explanation. Rows and predictors are never dropped silently. The default budget is **2048 MiB**
+explanation. Rows and predictors are never dropped silently. The local default budget is **2048 MiB** (hosted default: 512 MiB unless configured otherwise)
 (safety margin 1.25). To change it:
 
 ```powershell
@@ -143,7 +192,7 @@ The README one-liner used before EDA-M05 sorted `pathlib` paths and is supersede
 
 * There are no external API clients, no LLM SDKs and no HTTP calls in the application. AST checks
   in `tests/test_zero_api_compliance.py` enforce this, and there is no `eval`, `exec` or `pickle`.
-* Usage statistics are disabled and the server binds to `127.0.0.1`.
+* Usage statistics are disabled. Local launchers bind to `127.0.0.1`; hosted mode uses a separate server configuration and disables uploads.
 * The test suite and a live server session were run under a process-scoped network guard. No
   outbound attempt was recorded (see the EDA-M05 test results). Offline operation is verified for
   the guarded Python process, not certified for every environment.
@@ -160,7 +209,7 @@ tools/                     content_tree.py, verify.py, scientific_smoke.py, benc
 requirements/              *.in sources, hash-pinned *.lock.txt, verified constraints
 examples/                  synthetic recipe and quality report examples (no personal data)
 docs/                      architecture, reports, defect register, acceptance evidence
-.github/workflows/ci.yml   CI definition (not executed)
+.github/workflows/ci.yml   CI definition (hosted acceptance not established)
 run_app.ps1 / run_app.sh   launchers
 verify.ps1 / verify.sh     verification wrappers
 ```
@@ -189,7 +238,7 @@ verify.ps1 / verify.sh     verification wrappers
 
 * Verified on Windows 11 with CPython 3.12.10 only. The locks contain hashes for all published
   wheels of each pinned version, but Linux and macOS installs and tests have **not** been run. The
-  CI workflow is provided and has not been executed.
+  historical release record predates hosted workflow attempts; hosted acceptance is not established.
 * The memory budget bounds the dominant allocations it models. It is not a guarantee of total
   process memory (interpreter, Streamlit, browser and plotting are outside it).
 * Benchmarks are synthetic, from one machine (`docs/EDA-M05-BENCHMARKS.md`).
